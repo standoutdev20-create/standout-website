@@ -1,35 +1,11 @@
 import { NextResponse } from 'next/server'
-import nodemailer from 'nodemailer'
 import { v4 as uuidv4 } from 'uuid'
 import { getDb } from '@/lib/mongodb'
 import { checkRateLimit, clientIp, recordHit } from '@/lib/rateLimit'
+import { createTransporter, escapeHtml } from '@/lib/mailer'
 
 // 5 submissions per IP per 10 minutes.
 const CONTACT_LIMIT = { limit: 5, windowMs: 10 * 60 * 1000 }
-
-// Sends through the Hostinger mailbox on standoutdev.com (SSL on 465).
-function createTransporter() {
-  const user = String(process.env.SMTP_USER || '').trim()
-  const pass = String(process.env.SMTP_PASS || '')
-  const host = process.env.SMTP_HOST || 'smtp.hostinger.com'
-  const port = Number(process.env.SMTP_PORT || 465)
-
-  if (!user || !pass) return { transporter: null, user, to: '' }
-
-  const transporter = nodemailer.createTransport({
-    host,
-    port,
-    secure: port === 465,
-    requireTLS: port === 587,
-    auth: { user, pass },
-  })
-
-  return {
-    transporter,
-    user,
-    to: String(process.env.CONTACT_TO || user).trim(),
-  }
-}
 
 export async function POST(request) {
   const rateKey = `contact:${clientIp(request)}`
@@ -135,13 +111,4 @@ export async function POST(request) {
       error: 'Failed to send message. Please try again.',
     }, { status: 500 })
   }
-}
-
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;')
 }

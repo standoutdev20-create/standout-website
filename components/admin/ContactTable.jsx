@@ -6,6 +6,8 @@ import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useConfirm } from './ConfirmProvider'
+import ReplyForm from './ReplyForm'
+import { formatDate } from '@/lib/formatDate'
 
 export default function ContactTable({ messages }) {
   const router = useRouter()
@@ -89,20 +91,20 @@ export default function ContactTable({ messages }) {
                 </div>
               </div>
               <div className="flex items-center gap-3">
+                {msg.replies?.length > 0 && <Badge variant="outline">Replied</Badge>}
                 <Badge variant={msg.read ? 'secondary' : 'default'}>{msg.read ? 'Read' : 'New'}</Badge>
                 <span className="text-xs text-slate-400">
-                  {msg.createdAt ? new Date(msg.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : ''}
+                  {msg.createdAt ? formatDate(msg.createdAt) : ''}
                 </span>
               </div>
             </button>
 
             {isOpen && (
               <div className="border-t border-slate-200 px-5 py-4">
-                <p className="whitespace-pre-wrap text-sm text-slate-600">{msg.description}</p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Their message</p>
+                <p className="mt-2 whitespace-pre-wrap text-sm text-slate-600">{msg.description}</p>
+                <ReplyForm msg={msg} />
                 <div className="mt-4 flex flex-wrap justify-end gap-2">
-                  <a href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: your ${msg.service || 'project'} inquiry — StandoutDev`)}`}>
-                    <Button size="sm" variant="outline">Reply by email</Button>
-                  </a>
                   {msg.phone && (
                     <a href={`tel:${msg.phone}`}>
                       <Button size="sm" variant="outline">Call</Button>

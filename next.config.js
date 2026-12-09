@@ -8,8 +8,12 @@ const nextConfig = {
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'avatars.githubusercontent.com', pathname: '/**' },
+      { protocol: 'https', hostname: 'res.cloudinary.com', pathname: '/**' },
     ],
     formats: ['image/avif', 'image/webp'],
+    // In development, serve images straight from their URLs. The local optimizer cache breaks on
+    // external drives (macOS writes ._ sidecar files into it). Production keeps optimization on.
+    unoptimized: process.env.NODE_ENV === 'development',
   },
   // Renamed from experimental.serverComponentsExternalPackages in Next 15
   serverExternalPackages: ['mongodb'],

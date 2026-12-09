@@ -1,5 +1,6 @@
 // 3D smartphone showcase: three phones in perspective with floating
 // notification cards. Pure HTML/CSS (no WebGL), so it's light and crisp.
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image'
 import {
   BadgeCheck,
@@ -36,7 +37,7 @@ function Phone({ className, children, style }) {
 function BrandDot({ size = 'h-6 w-6' }) {
   return (
     <span className={cx('relative inline-block overflow-hidden rounded-md bg-[#0B0F19]', size)}>
-      <Image src="/images/Group.png" alt="" fill sizes="24px" className="object-contain p-[3px]" />
+      <Image src={siteImage("/images/Group.png")} alt="" fill sizes="24px" className="object-contain p-[3px]" />
     </span>
   )
 }
@@ -66,7 +67,7 @@ function FeedScreen() {
         </div>
       </div>
       <div className="relative mx-4 mt-2.5 aspect-[16/11] overflow-hidden rounded-xl">
-        <Image src="/uma1.webp" alt="" fill sizes="240px" className="object-cover object-left-top" />
+        <Image src={siteImage("/uma1.webp")} alt="" fill sizes="240px" className="object-cover object-left-top" />
       </div>
       <div className="px-4 pt-2.5">
         <p className="text-[12px] font-bold">Custom Manufacturing Website</p>
@@ -120,7 +121,7 @@ function ProductScreen() {
   return (
     <div className="flex h-full flex-col pt-10 text-[#0B0F19]">
       <div className="relative mx-3 aspect-[4/5] overflow-hidden rounded-2xl">
-        <Image src="/images/stock/ecommerce.jpg" alt="" fill sizes="220px" className="object-cover" />
+        <Image src={siteImage("/images/stock/ecommerce.jpg")} alt="" fill sizes="220px" className="object-cover" />
         <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold">E-commerce</span>
       </div>
       <div className="px-4 pt-3">
@@ -163,7 +164,7 @@ function ProfileScreen() {
       </div>
       <div className="mx-4 mt-2.5 grid flex-1 grid-cols-2 gap-1.5 pb-3">
         <div className="relative overflow-hidden rounded-lg">
-          <Image src="/phy1.webp" alt="" fill sizes="110px" className="object-cover object-left-top" />
+          <Image src={siteImage("/phy1.webp")} alt="" fill sizes="110px" className="object-cover object-left-top" />
         </div>
         <div className="rounded-lg bg-gradient-to-b from-[#0B0F19] to-blue-700" />
       </div>
@@ -227,7 +228,7 @@ export function PhoneStage() {
         title="New enquiry"
         subtitle="from Pune"
       />
-      <FloatCard className="hero-float-slow absolute right-0 top-8 z-20 hidden sm:flex" image="/uma1.webp" title="Website launched" subtitle="Uma Metal Craft" />
+      <FloatCard className="hero-float-slow absolute right-0 top-8 z-20 hidden sm:flex" image={siteImage("/uma1.webp")} title="Website launched" subtitle="Uma Metal Craft" />
       <FloatCard
         className="hero-float-slow absolute bottom-4 left-0 z-20 sm:left-[2%]"
         icon={Smartphone}

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getDb } from '@/lib/mongodb'
+import { removePostImages } from '@/lib/blogAssets'
 import {
   BLOG_STATUSES,
   buildBlogDoc,
@@ -79,9 +80,17 @@ export async function DELETE(_request, { params }) {
   const { id } = await params
   try {
     const db = await getDb()
-    const result = await db.collection('blogs').deleteOne({ id })
-    if (!result.deletedCount) return NextResponse.json({ error: 'Not found.' }, { status: 404 })
-    return NextResponse.json({ success: true })
+    const post = await db.collection('blogs').findOne({ id })
+    if (!post) return NextResponse.json({ error: 'Not found.' }, { status: 404 })
+
+    // Remove the post first so it can't be shown while its images are being cleaned up.
+    await db.collection('blogs').deleteOne({ id })
+
+    // Images are cleaned up best-effort: the post is already gone, so a Cloudinary hiccup
+    // must not report the delete as failed. Any leftover is logged for manual cleanup.
+    const images = await removePostImages(db, post)
+    if (images.failed) console.error(`Blog ${id}: ${images.failed} image(s) could not be deleted.`)
+    return NextResponse.json({ success: true, images })
   } catch (error) {
     console.error('Failed to delete blog post:', error)
     return NextResponse.json({ error: 'Failed to delete post.' }, { status: 500 })

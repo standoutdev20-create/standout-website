@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import dynamic from 'next/dynamic'
 import { toast } from 'sonner'
-import { ExternalLink, Eye, ImagePlus, Loader2, X } from 'lucide-react'
+import { ExternalLink, Eye, ImagePlus, Loader2, Trash2, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Input } from '@/components/ui/input'
@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { ADMIN_BLOGS } from '@/lib/constants/admin'
 import { slugify } from '@/lib/slug'
 import { uploadBlogImage } from '@/lib/adminUpload'
+import { useConfirm } from './ConfirmProvider'
 import {
   EXCERPT_MAX,
   SLUG_MAX,
@@ -56,6 +57,7 @@ function fieldsFromPost(post) {
 
 export default function BlogForm({ initialPost }) {
   const router = useRouter()
+  const confirm = useConfirm()
   const isEdit = Boolean(initialPost)
 
   const [post, setPost] = useState(initialPost || null)
@@ -146,6 +148,31 @@ export default function BlogForm({ initialPost }) {
     }
   }
 
+  async function handleDelete() {
+    const ok = await confirm({
+      title: `Delete “${post.title || 'this post'}”?`,
+      description: 'This post and all of its images (cover and in-article photos) will be permanently deleted from the site and Cloudinary. This cannot be undone.',
+      confirmLabel: 'Delete post',
+      destructive: true,
+    })
+    if (!ok) return
+    setSaving('delete')
+    try {
+      const res = await fetch(`/api/admin/blogs/${post.id}`, { method: 'DELETE' })
+      const data = await res.json().catch(() => ({}))
+      if (res.status === 401) throw new Error('Your session expired — sign in again.')
+      if (!res.ok) throw new Error(data.error || 'Failed to delete post.')
+      const imgs = data.images?.removed ? ` ${data.images.removed} image${data.images.removed === 1 ? '' : 's'} removed.` : ''
+      toast.success(`Post deleted.${imgs}`)
+      setBaseline(snapshotOf(fields)) // leaving the page: no unsaved-changes warning
+      router.replace(ADMIN_BLOGS)
+      router.refresh()
+    } catch (err) {
+      toast.error(err.message)
+      setSaving('')
+    }
+  }
+
   async function handleCoverFile(event) {
     const file = event.target.files?.[0]
     event.target.value = ''
@@ -213,6 +240,12 @@ export default function BlogForm({ initialPost }) {
             </Button>
           </div>
 
+          {!isEdit && (
+            <p className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400">
+              Save a draft to get a preview link.
+            </p>
+          )}
+
           {isEdit && (
             <div className="mt-4 flex flex-wrap gap-3 border-t border-slate-100 pt-4 text-sm">
               <Link
@@ -231,6 +264,14 @@ export default function BlogForm({ initialPost }) {
                   <ExternalLink size={15} /> View live
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={handleDelete}
+                disabled={busy || uploadingCover}
+                className="ml-auto inline-flex items-center gap-1.5 text-red-600 hover:text-red-700 disabled:opacity-50"
+              >
+                {saving === 'delete' ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />} Delete
+              </button>
             </div>
           )}
         </section>
@@ -302,15 +343,26 @@ export default function BlogForm({ initialPost }) {
             {fields.coverImage ? (
               <div className="relative overflow-hidden rounded-lg border border-slate-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={fields.coverImage} alt="" className="aspect-[16/9] w-full object-cover" />
-                <button
-                  type="button"
-                  onClick={() => set('coverImage', '')}
-                  className="absolute right-2 top-2 rounded-full bg-white/90 p-1 text-slate-600 shadow hover:text-red-600"
-                  aria-label="Remove cover image"
-                >
-                  <X size={14} />
-                </button>
+                <img src={fields.coverImage} alt="" className="max-h-80 w-full bg-slate-50 object-contain" />
+                <div className="absolute right-2 top-2 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={uploadingCover}
+                    onClick={() => coverInputRef.current?.click()}
+                    className="rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 shadow hover:text-slate-900 disabled:opacity-50"
+                  >
+                    {uploadingCover ? 'Uploading…' : 'Replace'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => set('coverImage', '')}
+                    disabled={uploadingCover}
+                    className="rounded-full bg-white/90 p-1 text-slate-600 shadow hover:text-red-600 disabled:opacity-50"
+                    aria-label="Remove cover image"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
               </div>
             ) : (
               <button

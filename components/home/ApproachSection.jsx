@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { Check, X } from 'lucide-react';
 import { Container, Section, SectionHeader } from '@/components/site/ui';
@@ -50,7 +51,7 @@ export default function ApproachSection() {
 
           {/* Image */}
           <div className="media-zoom relative min-h-[280px] overflow-hidden rounded-3xl lg:col-span-4">
-            <Image src="/images/stock/collaboration-top.jpg" alt="A team collaborating around laptops" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
+            <Image src={siteImage("/images/stock/collaboration-top.jpg")} alt="A team collaborating around laptops" fill sizes="(min-width: 1024px) 33vw, 100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/70 via-transparent to-transparent" />
             <div className="absolute inset-x-5 bottom-5 rounded-2xl bg-white/90 p-4 backdrop-blur">
               <p className="text-sm font-semibold text-slate-900">Design + development, in one room.</p>

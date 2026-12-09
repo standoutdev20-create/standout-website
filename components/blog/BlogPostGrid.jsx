@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { formatPostDate } from "@/components/blog/BlogArticle";
+import { formatPostDate } from "@/lib/blogFormat";
 
 export default function BlogPostGrid({ posts, tag, page }) {
   if (!posts.length) {
@@ -16,7 +16,7 @@ export default function BlogPostGrid({ posts, tag, page }) {
     <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {posts.map((post) => (
         <Link
-          key={String(post._id)}
+          key={post.id}
           href={`/blog/${post.slug}`}
           className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-colors hover:border-slate-300 hover:bg-slate-50"
         >
@@ -25,7 +25,7 @@ export default function BlogPostGrid({ posts, tag, page }) {
               src={post.coverImage}
               alt=""
               loading="lazy"
-              className="aspect-[16/9] w-full border-b border-slate-200 object-cover"
+              className="aspect-[16/9] w-full border-b border-slate-200 bg-slate-100 object-contain"
             />
           )}
 

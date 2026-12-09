@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { ADMIN_BLOGS } from '@/lib/constants/admin'
 import { useConfirm } from './ConfirmProvider'
+import { formatPostDate } from '@/lib/blogFormat'
 
 const FILTERS = [
   { value: 'all', label: 'All' },
@@ -50,15 +51,16 @@ export default function BlogTable({ posts }) {
   async function handleDelete(post) {
     const ok = await confirm({
       title: `Delete “${post.title}”?`,
-      description: 'This post will be permanently removed. This cannot be undone.',
+      description: 'This post and all of its images (cover and in-article photos) will be permanently deleted from the site and Cloudinary. This cannot be undone.',
       confirmLabel: 'Delete post',
       destructive: true,
     })
     if (!ok) return
     setBusyId(post.id)
     try {
-      await request(`/api/admin/blogs/${post.id}`, { method: 'DELETE' }, 'Failed to delete post.')
-      toast.success('Post deleted.')
+      const data = await request(`/api/admin/blogs/${post.id}`, { method: 'DELETE' }, 'Failed to delete post.')
+      const imgs = data.images?.removed ? ` ${data.images.removed} image${data.images.removed === 1 ? '' : 's'} removed.` : ''
+      toast.success(`Post deleted.${imgs}`)
       router.refresh()
     } catch (err) {
       toast.error(err.message)
@@ -162,7 +164,7 @@ export default function BlogTable({ posts }) {
                     <Badge variant={published ? 'default' : 'secondary'}>{post.status}</Badge>
                   </td>
                   <td className="whitespace-nowrap px-4 py-3 text-slate-500">
-                    {post.updatedAt ? new Date(post.updatedAt).toLocaleDateString() : '—'}
+                    {post.updatedAt ? formatPostDate(post.updatedAt, 'short') : '—'}
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex justify-end gap-2">

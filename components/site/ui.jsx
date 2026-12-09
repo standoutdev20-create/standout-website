@@ -1,5 +1,6 @@
 // Shared building blocks for the marketing site. Keep every page on these so
 // spacing, type and buttons stay consistent.
+import { siteImage } from '@/lib/siteImages'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
@@ -192,7 +193,7 @@ export function CTABand({
       <Container>
         <div className="relative overflow-hidden rounded-[2rem] bg-[#0B0F19] px-6 py-14 text-center sm:px-12 sm:py-20">
           <div className="pointer-events-none absolute inset-0">
-            <Image src="/images/stock/team-laptops.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[0.12]" />
+            <Image src={siteImage("/images/stock/team-laptops.jpg")} alt="" fill sizes="100vw" className="object-cover opacity-[0.12]" />
             <div className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-600/30 blur-[110px]" />
             <div className="absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-indigo-500/25 blur-[110px]" />
           </div>
@@ -226,7 +227,7 @@ export function HeroBackdrop() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-cover bg-bottom bg-no-repeat"
-        style={{ backgroundImage: "url('/images/hero-backdrop.svg')" }}
+        style={{ backgroundImage: "url(siteImage('/images/hero-backdrop.svg'))" }}
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-white" />
     </>

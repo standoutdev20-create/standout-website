@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { Clock, Mail, Phone } from 'lucide-react';
 import ContactForm from '@/components/site/ContactForm';
@@ -14,7 +15,7 @@ export default function ContactSection() {
   return (
     <Section tone="dark" id="contact" className="overflow-hidden">
       <div className="pointer-events-none absolute inset-0">
-        <Image src="/images/stock/office-loft.jpg" alt="" fill sizes="100vw" className="object-cover opacity-[0.08]" />
+        <Image src={siteImage("/images/stock/office-loft.jpg")} alt="" fill sizes="100vw" className="object-cover opacity-[0.08]" />
         <div className="absolute -left-32 top-1/3 h-[500px] w-[500px] rounded-full bg-blue-600/25 blur-[140px]" />
       </div>
       <Container className="relative">

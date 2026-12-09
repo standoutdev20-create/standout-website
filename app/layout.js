@@ -6,7 +6,6 @@ import { Geist } from "next/font/google";
 import { Providers } from "./providers";
 import Navbar from "@/components/site/Navbar";
 import Grain from "@/components/site/Grain";
-import CustomCursor from "@/components/site/CustomCursor";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import Footer from "@/components/site/Footer";
 import AutoReveal from "@/components/site/AutoReveal";
@@ -198,7 +197,6 @@ fbq('track', 'PageView');`}
         <Providers>
           <AnalyticsEvents />
           <Grain />
-          <CustomCursor />
           <Navbar />
           <main className="relative z-10">
             <AutoReveal>{children}</AutoReveal>

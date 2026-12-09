@@ -1,5 +1,6 @@
 'use client'
 
+import { siteImage } from '@/lib/siteImages'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -33,7 +34,7 @@ export default function Footer() {
           <div className="lg:col-span-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="relative h-10 w-10 overflow-hidden rounded-xl bg-white/10 ring-1 ring-white/10">
-                <Image src="/images/Group.png" alt="" fill sizes="40px" className="object-contain p-2" />
+                <Image src={siteImage("/images/Group.png")} alt="" fill sizes="40px" className="object-contain p-2" />
               </span>
               <span className="font-display text-xl font-bold tracking-tight text-white">
                 Standout<span className="text-blue-400">Dev</span>
@@ -113,6 +114,15 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={ADMIN_BASE}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-slate-300 transition-colors hover:border-white/40 hover:text-white"
+              >
+                Admin login
+                <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

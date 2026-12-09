@@ -1,7 +1,8 @@
 'use client';
+import { siteImage } from '@/lib/siteImages'
 
 // Real clients we have delivered for. Swap `logo` in once client logo files
-// are available (e.g. '/logos/clients/uma-metal-craft.svg').
+// are available (e.g. siteImage('/logos/clients/uma-metal-craft.svg')).
 const clients = [
   { name: 'Meteoroid Luxurious Stones', initials: 'ME', logo: null },
   { name: 'Uma Metal Craft', initials: 'UM', logo: null },
@@ -50,7 +51,7 @@ function StackMark({ item }) {
     <div className="group flex items-center gap-2.5 whitespace-nowrap opacity-60 transition-opacity duration-200 hover:opacity-100">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src={`/logos/tech/${item.file}.svg`}
+        src={siteImage(`/logos/tech/${item.file}.svg`)}
         alt=""
         aria-hidden="true"
         className="h-6 w-6 sm:h-7 sm:w-7"

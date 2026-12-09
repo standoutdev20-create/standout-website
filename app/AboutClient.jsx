@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { BarChart3, Compass, Gauge, HeartHandshake, KeyRound, Rocket, Target, Users, Cpu } from 'lucide-react';
 import { values } from '@/lib/siteData';
@@ -32,7 +33,7 @@ export default function AboutClient() {
         title="An IT company built for"
         accent="products that work."
         description="StandoutDev is an IT solutions company based in Pune, India. We build websites, mobile apps and custom software that convert visitors, retain users and support real business work. No fluff. No templates."
-        image="/images/stock/office-team.jpg"
+        image={siteImage("/images/stock/office-team.jpg")}
         imageAlt="The StandoutDev team at work"
         actions={
           <>
@@ -50,13 +51,13 @@ export default function AboutClient() {
           <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
             <div className="grid grid-cols-2 gap-4">
               <div className="media-zoom relative col-span-2 aspect-[16/9] overflow-hidden rounded-3xl">
-                <Image src="/images/stock/workshop.jpg" alt="Team workshop" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+                <Image src={siteImage("/images/stock/workshop.jpg")} alt="Team workshop" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               </div>
               <div className="media-zoom relative aspect-square overflow-hidden rounded-3xl">
-                <Image src="/images/stock/wireframes-table.jpg" alt="Planning product wireframes" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+                <Image src={siteImage("/images/stock/wireframes-table.jpg")} alt="Planning product wireframes" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
               </div>
               <div className="media-zoom relative aspect-square overflow-hidden rounded-3xl">
-                <Image src="/images/stock/code-dark.jpg" alt="Code on a laptop screen" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
+                <Image src={siteImage("/images/stock/code-dark.jpg")} alt="Code on a laptop screen" fill sizes="(min-width: 1024px) 22vw, 50vw" className="object-cover" />
               </div>
             </div>
             <div>
@@ -113,7 +114,7 @@ export default function AboutClient() {
                 description="Here are the milestones that shaped ours so far."
               />
               <div className="media-zoom relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl">
-                <Image src="/images/stock/launch-celebration.jpg" alt="Celebrating a project launch" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <Image src={siteImage("/images/stock/launch-celebration.jpg")} alt="Celebrating a project launch" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
             </div>
             <ol className="space-y-5 lg:col-span-7">

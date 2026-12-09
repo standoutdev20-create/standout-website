@@ -239,26 +239,6 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* ---- Custom Cursor Styles ---- */
-.custom-cursor {
-  width: 12px;
-  height: 12px;
-  background: rgba(37, 99, 235, 0.75);
-  border-radius: 50%;
-  position: fixed;
-  pointer-events: none;
-  z-index: 99999;
-  transition: width 0.3s, height 0.3s, background 0.3s;
-  will-change: transform;
-}
-
-.custom-cursor.expanded {
-  width: 48px;
-  height: 48px;
-  background: rgba(34, 211, 238, 0.15);
-  border: 1px solid rgba(34, 211, 238, 0.5);
-}
-
 /* ---- Tag Pill ---- */
 .tag-pill {
   display: inline-flex;

@@ -1,5 +1,6 @@
 'use client'
 
+import { siteImage } from '@/lib/siteImages'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -20,7 +21,7 @@ function Brand() {
   return (
     <Link href={ADMIN_DASHBOARD} className="flex items-center gap-2.5">
       <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-[10px] ring-1 ring-slate-200">
-        <Image src="/logo.png" alt="StandoutDev" fill sizes="36px" priority className="object-cover" />
+        <Image src={siteImage("/logo.png")} alt="StandoutDev" fill sizes="36px" priority className="object-cover" />
       </span>
       <div>
         <p className="text-sm font-semibold leading-tight text-slate-900">StandoutDev</p>

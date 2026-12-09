@@ -10,6 +10,10 @@ export default async function ContactRequestsPage() {
   const serialized = messages.map(({ _id, ...rest }) => ({
     ...rest,
     createdAt: rest.createdAt?.toISOString?.() ?? null,
+    replies: (rest.replies || []).map((r) => ({
+      ...r,
+      sentAt: r.sentAt?.toISOString?.() ?? null,
+    })),
   }))
 
   return (

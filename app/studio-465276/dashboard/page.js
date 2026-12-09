@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { FileText, CheckCircle2, PenLine, Mail } from 'lucide-react'
 import { getDb } from '@/lib/mongodb'
+import { formatPostDate } from '@/lib/blogFormat'
 import { ADMIN_BLOGS, ADMIN_CONTACTS } from '@/lib/constants/admin'
 
 export const dynamic = 'force-dynamic'
@@ -60,7 +61,7 @@ export default async function AdminOverviewPage() {
                   <span className="truncate font-medium text-slate-700">{post.title}</span>
                   <span className="flex shrink-0 items-center gap-3 text-xs text-slate-400">
                     <span className={post.status === 'published' ? 'text-emerald-600' : 'text-amber-600'}>{post.status}</span>
-                    {post.updatedAt ? new Date(post.updatedAt).toLocaleDateString() : ''}
+                    {post.updatedAt ? formatPostDate(post.updatedAt, 'short') : ''}
                   </span>
                 </Link>
               </li>

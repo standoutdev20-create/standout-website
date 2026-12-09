@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { CheckCircle2 } from 'lucide-react';
 import { ButtonLink, Container, Section, SectionHeader } from '@/components/site/ui';
@@ -16,11 +17,11 @@ export default function WhoWeWorkWith() {
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="relative order-2 lg:order-1">
             <div className="media-zoom relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-2xl shadow-slate-900/15 sm:aspect-[5/4] lg:aspect-[4/5]">
-              <Image src="/images/WeWork.png" alt="A team reviewing a product design together" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+              <Image src={siteImage("/images/WeWork.png")} alt="A team reviewing a product design together" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
             <div className="absolute -bottom-6 right-4 w-56 overflow-hidden rounded-2xl border-4 border-white shadow-xl sm:right-8 sm:w-64">
               <div className="relative aspect-[4/3]">
-                <Image src="/images/stock/team-meeting.jpg" alt="Planning meeting" fill sizes="256px" className="object-cover" />
+                <Image src={siteImage("/images/stock/team-meeting.jpg")} alt="Planning meeting" fill sizes="256px" className="object-cover" />
               </div>
             </div>
           </div>

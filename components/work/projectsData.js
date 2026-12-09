@@ -1,4 +1,5 @@
 
+import { siteImage } from '@/lib/siteImages'
 import {
   Layout,
   Search,
@@ -38,12 +39,12 @@ export const projects = [
       "Present a large, highly visual catalogue of stone collections and CNC designs in a way that feels as premium as the product, while making it easy for architects and homeowners to enquire.",
     solution:
       "An editorial layout with large photography, a bento-style collections grid, product pages with clear specifications (category, finish, application, format), a downloadable catalogue and WhatsApp enquiries on every page.",
-    thumbnail: "/images/projects/meteoroid-1.webp",
+    thumbnail: siteImage("/images/projects/meteoroid-1.webp"),
     screenshots: [
-      "/images/projects/meteoroid-1.webp",
-      "/images/projects/meteoroid-2.webp",
-      "/images/projects/meteoroid-3.webp",
-      "/images/projects/meteoroid-4.webp",
+      siteImage("/images/projects/meteoroid-1.webp"),
+      siteImage("/images/projects/meteoroid-2.webp"),
+      siteImage("/images/projects/meteoroid-3.webp"),
+      siteImage("/images/projects/meteoroid-4.webp"),
     ],
     features: [
       {
@@ -114,8 +115,8 @@ export const projects = [
       "Present manufacturing capabilities clearly and help potential clients discover products and submit inquiries.",
     solution:
       "A responsive website with an organized product showcase, clear calls to action and an SEO-friendly structure.",
-    thumbnail: "/uma1.webp",
-    screenshots: ["/uma1.webp", "/uma2.webp", "/uma3.webp"],
+    thumbnail: siteImage("/uma1.webp"),
+    screenshots: [siteImage("/uma1.webp"), siteImage("/uma2.webp"), siteImage("/uma3.webp")],
     features: [
       {
         icon: Layout,
@@ -192,8 +193,8 @@ export const projects = [
       "Make course details, schedules and contact information easier for students and parents to find online.",
     solution:
       "A clean, responsive interface with clear navigation, readable content and mobile-friendly layouts.",
-    thumbnail: "/phy1.webp",
-    screenshots: ["/phy1.webp", "/phy2.webp", "/phy3.webp"],
+    thumbnail: siteImage("/phy1.webp"),
+    screenshots: [siteImage("/phy1.webp"), siteImage("/phy2.webp"), siteImage("/phy3.webp")],
     features: [
       {
         icon: Users,
@@ -270,8 +271,8 @@ export const projects = [
       "Create a distinctive online presence that communicates services clearly and helps visitors understand the agency's offering.",
     solution:
       "A modern website with structured service sections, visual storytelling and clear contact paths.",
-    thumbnail: "/dg.webp",
-    screenshots: ["/dg.webp", "/dgg.webp", "/gdd.webp"],
+    thumbnail: siteImage("/dg.webp"),
+    screenshots: [siteImage("/dg.webp"), siteImage("/dgg.webp"), siteImage("/gdd.webp")],
     features: [
       {
         icon: Sparkles,

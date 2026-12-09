@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import { Container, Section, SectionHeader } from '@/components/site/ui';
 
 const stack = [
@@ -30,7 +31,7 @@ export default function TechStack() {
             <div key={t.name} className="card-lift flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-50 ring-1 ring-slate-200">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/logos/tech/${t.file}.svg`} alt="" className="h-6 w-6" loading="lazy" />
+                <img src={siteImage(`/logos/tech/${t.file}.svg`)} alt="" className="h-6 w-6" loading="lazy" />
               </span>
               <div className="min-w-0">
                 <p className="truncate font-semibold text-slate-900">{t.name}</p>

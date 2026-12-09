@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import ContactForm from '@/components/site/ContactForm'
@@ -63,7 +64,7 @@ export default function Contact() {
 
               <div className="relative mt-8 hidden overflow-hidden rounded-3xl lg:block">
                 <div className="relative aspect-[16/10]">
-                  <Image src="/images/stock/team-meeting.jpg" alt="A project kickoff conversation" fill sizes="40vw" className="object-cover" />
+                  <Image src={siteImage("/images/stock/team-meeting.jpg")} alt="A project kickoff conversation" fill sizes="40vw" className="object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/85 via-[#0B0F19]/30 to-transparent" />
                 </div>
                 <div className="absolute inset-x-0 bottom-0 p-6">

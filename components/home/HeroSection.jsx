@@ -1,5 +1,6 @@
 'use client';
 
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
@@ -74,7 +75,7 @@ export default function HeroSection() {
               >
                 <span aria-hidden="true" className="hero-logo-glow absolute inset-[-25%] rounded-full bg-blue-500/35 blur-2xl" />
                 <span className="hero-logo-bob relative block h-full w-full">
-                  <Image src="/images/logo-mark.png" alt="" fill priority sizes="120px" className="object-contain drop-shadow-[0_14px_24px_rgba(37,99,235,0.45)]" />
+                  <Image src={siteImage("/images/logo-mark.png")} alt="" fill priority sizes="120px" className="object-contain drop-shadow-[0_14px_24px_rgba(37,99,235,0.45)]" />
                 </span>
               </motion.span>
               <span className="sr-only"> </span>

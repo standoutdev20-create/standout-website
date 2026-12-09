@@ -12,7 +12,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Button } from '@/components/ui/button'
+import { buttonVariants } from '@/components/ui/button'
 
 const ConfirmContext = createContext(null)
 
@@ -71,19 +71,17 @@ export function ConfirmProvider({ children }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter className="gap-2 sm:space-x-0">
-            <AlertDialogCancel asChild>
-              <Button type="button" variant="outline" onClick={() => settle(false)}>
-                {options.cancelLabel}
-              </Button>
+            <AlertDialogCancel
+              className={buttonVariants({ variant: 'outline' })}
+              onClick={() => settle(false)}
+            >
+              {options.cancelLabel}
             </AlertDialogCancel>
-            <AlertDialogAction asChild>
-              <Button
-                type="button"
-                variant={options.destructive ? 'destructive' : 'default'}
-                onClick={() => settle(true)}
-              >
-                {options.confirmLabel}
-              </Button>
+            <AlertDialogAction
+              className={buttonVariants({ variant: options.destructive ? 'destructive' : 'default' })}
+              onClick={() => settle(true)}
+            >
+              {options.confirmLabel}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

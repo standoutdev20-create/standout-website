@@ -1,3 +1,4 @@
+import { siteImage } from '@/lib/siteImages'
 import Image from 'next/image';
 import { benefits } from '@/lib/siteData';
 import { Container, IconTile, Section, SectionHeader } from '@/components/site/ui';
@@ -17,7 +18,7 @@ export default function WhyStandoutDev() {
                 description="The right digital partner brings more than technical skills. We combine thoughtful planning, purposeful design and reliable execution."
               />
               <div className="media-zoom relative mt-10 aspect-[4/3] overflow-hidden rounded-3xl shadow-xl shadow-slate-900/10">
-                <Image src="/images/stock/developers-pair.jpg" alt="Two developers reviewing work together" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                <Image src={siteImage("/images/stock/developers-pair.jpg")} alt="Two developers reviewing work together" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-2xl bg-white/95 p-4 shadow-lg backdrop-blur sm:right-auto">
                   <span className="relative flex h-2.5 w-2.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />

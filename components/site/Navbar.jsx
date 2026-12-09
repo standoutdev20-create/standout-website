@@ -1,5 +1,6 @@
 'use client'
 
+import { siteImage } from '@/lib/siteImages'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
@@ -44,7 +45,7 @@ function ServicesMenu({ onNavigate }) {
         ))}
       </div>
       <Link href="/work" onClick={onNavigate} className="group relative flex flex-col justify-end overflow-hidden bg-[#0B0F19] p-5">
-        <Image src="/uma1.webp" alt="" fill sizes="260px" className="object-cover opacity-50 transition-transform duration-700 group-hover:scale-105" />
+        <Image src={siteImage("/uma1.webp")} alt="" fill sizes="260px" className="object-cover opacity-50 transition-transform duration-700 group-hover:scale-105" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19] via-[#0B0F19]/60 to-transparent" />
         <div className="relative">
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-400">Case studies</span>
@@ -120,7 +121,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="StandoutDev home">
             <span className="relative h-9 w-9 overflow-hidden rounded-xl bg-[#0B0F19] p-1.5 shadow-sm">
-              <Image src="/images/Group.png" alt="" fill sizes="36px" priority className="object-contain p-1.5" />
+              <Image src={siteImage("/images/Group.png")} alt="" fill sizes="36px" priority className="object-contain p-1.5" />
             </span>
             <span className="font-display text-lg font-bold tracking-tight text-slate-900">
               Standout<span className="text-blue-600">Dev</span>
