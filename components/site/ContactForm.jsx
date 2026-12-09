@@ -1,8 +1,9 @@
 'use client'
 
 // The one contact form used across the site. Posts to /api/contact.
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import { trackEvent } from '@/lib/analytics'
 import { ArrowUpRight, Check, CheckCircle2, Loader2 } from 'lucide-react'
 
 export const serviceOptions = ['Website', 'Web App / SaaS', 'Mobile App', 'E-Commerce', 'UI/UX Design', 'SEO & Optimization', 'Digital Marketing', 'Ongoing Support', 'Not sure yet']
@@ -29,6 +30,7 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const started = useRef(false)
 
   // Preselect a service passed from a service page (e.g. /contact?service=Website).
   // The value is only used when it matches a known option, and stays editable.
@@ -42,6 +44,13 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
   const update = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }))
     if (error) setError('')
+  }
+
+  // Fires once, on the first interaction with the form.
+  const onFormFocus = () => {
+    if (started.current) return
+    started.current = true
+    trackEvent('form_start', { form_id: idPrefix })
   }
 
   const submit = async (e) => {
@@ -59,6 +68,8 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
         setError(data.error || 'Something went wrong. Please try again.')
         return
       }
+      // Only after the backend has accepted the enquiry. Service is a fixed option, not free text.
+      trackEvent('generate_lead', { form_id: idPrefix, service: form.service || 'not_selected' })
       setSubmitted(true)
       setForm(emptyForm)
     } catch {
@@ -91,6 +102,7 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
 
   return (
     <form
+      onFocus={onFormFocus}
       onSubmit={submit}
       aria-busy={loading}
       className={`relative rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8 md:p-10 ${className}`}

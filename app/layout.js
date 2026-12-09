@@ -10,6 +10,7 @@ import CustomCursor from "@/components/site/CustomCursor";
 import WhatsAppButton from "@/components/site/WhatsAppButton";
 import Footer from "@/components/site/Footer";
 import AutoReveal from "@/components/site/AutoReveal";
+import AnalyticsEvents from "@/components/site/AnalyticsEvents";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -195,6 +196,7 @@ fbq('track', 'PageView');`}
         {/* End Meta Pixel (noscript) */}
 
         <Providers>
+          <AnalyticsEvents />
           <Grain />
           <CustomCursor />
           <Navbar />

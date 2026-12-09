@@ -18,6 +18,7 @@ import {
 export const projects = [
   {
     id: "meteoroid",
+    delivers: "Product catalogue & direct enquiries",
     isNew: true,
     title: "Meteoroid",
     subtitle: "Luxurious Stones · CNC Stone Cladding",
@@ -93,6 +94,7 @@ export const projects = [
 
   {
     id: "uma-metals",
+    delivers: "Industrial product discovery",
     title: "Uma Metal Craft",
     subtitle: "Premium Metal Manufacturing",
     category: "Website",
@@ -170,6 +172,7 @@ export const projects = [
 
   {
     id: "siddhanath-physics",
+    delivers: "Course & schedule access",
     title: "Siddhanath Krupa Physics",
     subtitle: "Interactive Education Platform",
     category: "Product",
@@ -247,6 +250,7 @@ export const projects = [
 
   {
     id: "digital-developers",
+    delivers: "Agency service presentation",
     title: "Digital Developers",
     subtitle: "Premium Agency Website",
     category: "Website",

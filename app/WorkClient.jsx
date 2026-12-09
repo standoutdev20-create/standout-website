@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Layers, MonitorSmartphone, Sparkles } from 'lucide-react';
@@ -91,7 +91,8 @@ function ProjectCard({ project, featured }) {
         featured && 'lg:col-span-2'
       )}
     >
-      <Link href={`/work/${project.id}`} className="block w-full text-left" aria-label={`Open ${project.title} case study`}>
+      {/* Decorative duplicate of the case-study button below; hidden from keyboard and screen readers. */}
+      <Link href={`/work/${project.id}`} className="block w-full text-left" tabIndex={-1} aria-hidden="true">
         <div className={cx('relative bg-gradient-to-br from-slate-100 via-blue-50 to-indigo-100', featured ? 'p-4 sm:p-8 lg:p-12' : 'p-4 sm:p-6')}>
           <BrowserFrame
             src={project.thumbnail}
@@ -108,8 +109,8 @@ function ProjectCard({ project, featured }) {
       <div className={cx('p-6 sm:p-8', featured && 'lg:grid lg:grid-cols-12 lg:items-end lg:gap-10')}>
         <div className={featured ? 'lg:col-span-8' : ''}>
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-700 ring-1 ring-blue-100">{project.tag}</span>
-            <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{project.category}</span>
+            {project.delivers && <span className="rounded-full bg-blue-50 px-3 py-1 text-blue-700 ring-1 ring-blue-100">{project.delivers}</span>}
+            <span className="rounded-full bg-slate-100 px-3 py-1 text-slate-600">{project.tag}</span>
             {project.isNew && <span className="rounded-full bg-[#0B0F19] px-3 py-1 text-white">New</span>}
             {project.duration && <span className="text-slate-400">· {project.duration}</span>}
           </div>
@@ -127,6 +128,7 @@ function ProjectCard({ project, featured }) {
         <div className={cx('mt-7 flex flex-wrap items-center gap-3', featured && 'lg:col-span-4 lg:mt-0 lg:justify-end')}>
           <Link
             href={`/work/${project.id}`}
+            aria-label={`View the ${project.title} case study`}
             className="btn-shine group/btn relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#0B0F19] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg shadow-slate-900/15 transition-all hover:-translate-y-0.5 hover:bg-slate-800"
           >
             View case study
@@ -150,7 +152,21 @@ function ProjectCard({ project, featured }) {
 
 function Projects() {
   const [filter, setFilter] = useState('All');
+  const tabRefs = useRef([]);
   const list = useMemo(() => (filter === 'All' ? projects : projects.filter((p) => p.category === filter)), [filter]);
+
+  // Arrow keys move between tabs (wrapping), Home/End jump to the ends. Focus follows selection.
+  const onTabKeyDown = (event, index) => {
+    let next = null;
+    if (event.key === 'ArrowRight') next = (index + 1) % filters.length;
+    else if (event.key === 'ArrowLeft') next = (index - 1 + filters.length) % filters.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = filters.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    setFilter(filters[next]);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <Section tone="white" id="projects" className="scroll-mt-20">
@@ -158,15 +174,20 @@ function Projects() {
         <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <SectionHeader align="left" eyebrow="Selected portfolio" title="Work worth" accent="exploring." description="Click any project to see the full case study." />
           <div className="flex gap-1 rounded-full border border-slate-200 bg-slate-50 p-1" role="tablist" aria-label="Filter projects">
-            {filters.map((f) => (
+            {filters.map((f, index) => (
               <button
                 key={f}
+                ref={(el) => { tabRefs.current[index] = el; }}
+                id={`work-tab-${index}`}
                 type="button"
                 role="tab"
                 aria-selected={filter === f}
+                aria-controls="work-projects"
+                tabIndex={filter === f ? 0 : -1}
                 onClick={() => setFilter(f)}
+                onKeyDown={(event) => onTabKeyDown(event, index)}
                 className={cx(
-                  'relative rounded-full px-5 py-2 text-sm font-semibold transition-colors',
+                  'relative rounded-full px-5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-600/30',
                   filter === f ? 'text-white' : 'text-slate-600 hover:text-slate-900'
                 )}
               >
@@ -177,7 +198,7 @@ function Projects() {
           </div>
         </div>
 
-        <motion.div layout className="mt-14 grid gap-6 lg:grid-cols-2">
+        <motion.div layout id="work-projects" role="tabpanel" aria-labelledby={`work-tab-${filters.indexOf(filter)}`} className="mt-14 grid gap-6 lg:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.div
