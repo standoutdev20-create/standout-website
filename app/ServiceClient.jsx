@@ -13,7 +13,7 @@ export default function ServiceClient() {
       <AppShowcase
         hero
         eyebrow="Our services"
-        title="Digital services."
+        title="IT services & digital marketing."
         accent="Built to stand out."
         description="From high-performance websites and mobile apps to custom software, we help ambitious businesses turn ideas into products people love to use."
         primary={{ href: '/contact', label: 'Start a project' }}

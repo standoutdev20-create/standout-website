@@ -1,10 +1,11 @@
 'use client'
 
 // The one contact form used across the site. Posts to /api/contact.
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { ArrowUpRight, Check, CheckCircle2, Loader2 } from 'lucide-react'
 
-const serviceOptions = ['Website', 'Web App / SaaS', 'Mobile App', 'E-Commerce', 'UI/UX Design', 'Ongoing Support', 'Not sure yet']
+export const serviceOptions = ['Website', 'Web App / SaaS', 'Mobile App', 'E-Commerce', 'UI/UX Design', 'SEO & Optimization', 'Digital Marketing', 'Ongoing Support', 'Not sure yet']
 
 const emptyForm = { name: '', email: '', phone: '', service: '', description: '', website: '' }
 
@@ -28,6 +29,15 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
   const [submitted, setSubmitted] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+
+  // Preselect a service passed from a service page (e.g. /contact?service=Website).
+  // The value is only used when it matches a known option, and stays editable.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get('service')
+    if (requested && serviceOptions.includes(requested)) {
+      setForm((prev) => (prev.service ? prev : { ...prev, service: requested }))
+    }
+  }, [])
 
   const update = (field) => (e) => {
     setForm((prev) => ({ ...prev, [field]: e.target.value }))
@@ -160,7 +170,12 @@ export default function ContactForm({ idPrefix = 'contact', className = '' }) {
       )}
 
       <div className="mt-8 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-slate-400">We&apos;ll only use your details to reply to you.</p>
+        <p className="text-sm text-slate-400">
+          We&apos;ll only use your details to reply to you. Read our{' '}
+          <Link href="/privacy" className="font-medium text-slate-600 underline underline-offset-2 hover:text-slate-900">
+            Privacy Policy
+          </Link>.
+        </p>
         <button
           type="submit"
           disabled={loading}

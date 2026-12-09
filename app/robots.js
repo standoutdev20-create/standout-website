@@ -1,4 +1,4 @@
-const SITE_URL = 'https://standoutdev.co'
+const SITE_URL = 'https://standoutdev.com'
 
 export default function robots() {
   return {

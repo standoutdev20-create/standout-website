@@ -3,6 +3,18 @@ import { Check } from 'lucide-react';
 import { services } from '@/lib/siteData';
 import { ButtonLink, Container, IconTile, Section, SectionHeader } from '@/components/site/ui';
 
+// Matches each service card to a contact-form option so the enquiry arrives preselected.
+const enquiryOption = {
+  'web-development': 'Website',
+  'web-apps': 'Web App / SaaS',
+  'ui-ux-design': 'UI/UX Design',
+  'ecommerce-development': 'E-Commerce',
+  'mobile-app-development': 'Mobile App',
+  'seo-optimization': 'SEO & Optimization',
+  'digital-marketing': 'Digital Marketing',
+  'website-maintenance': 'Ongoing Support',
+};
+
 export default function ServicesList() {
   return (
     <Section tone="white" id="all-services">
@@ -45,7 +57,11 @@ export default function ServicesList() {
                   ))}
                 </ul>
                 <div className="mt-auto pt-7">
-                  <ButtonLink href="/contact" variant="secondary" size="sm">
+                  <ButtonLink
+                    href={enquiryOption[slug] ? `/contact?service=${encodeURIComponent(enquiryOption[slug])}` : '/contact'}
+                    variant="secondary"
+                    size="sm"
+                  >
                     Discuss this service
                   </ButtonLink>
                 </div>

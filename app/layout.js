@@ -17,7 +17,7 @@ const geist = Geist({
   display: "swap",
 });
 
-const SITE_URL = "https://standoutdev.co";
+const SITE_URL = "https://standoutdev.com";
 const SITE_NAME = "StandoutDev";
 const DEFAULT_TITLE = "StandoutDev — IT solutions for websites, apps & software";
 const DEFAULT_DESCRIPTION =
@@ -38,6 +38,8 @@ export const metadata = {
     "e-commerce development",
     "SaaS development",
     "web design agency",
+    "digital marketing",
+    "SEO services",
     "Pune IT company",
   ],
   authors: [{ name: "StandoutDev", url: SITE_URL }],
@@ -96,7 +98,7 @@ const organizationJsonLd = {
   name: SITE_NAME,
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  email: "contact@standoutdev.com",
+  email: "contact@standoutdev.comm",
   telephone: "+91-81800-50683",
   address: {
     "@type": "PostalAddress",
@@ -108,7 +110,7 @@ const organizationJsonLd = {
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+91-81800-50683",
-    email: "contact@standoutdev.com",
+    email: "contact@standoutdev.comm",
     contactType: "customer service",
   },
 };

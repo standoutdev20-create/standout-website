@@ -1,7 +1,6 @@
 import { getDb } from '@/lib/mongodb'
 import { projects } from '@/components/work/projectsData'
-
-const SITE_URL = 'https://standoutdev.co'
+import { SITE_URL } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,18 +9,16 @@ const staticRoutes = [
   { path: '/services', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/work', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/about', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/blog', changeFrequency: 'daily', priority: 0.7 },
   { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/terms', changeFrequency: 'yearly', priority: 0.2 },
 ]
 
+// Only report dates that come from real content. A fabricated "now" on every
+// URL tells search engines nothing and can be ignored, so it is omitted.
 export default async function sitemap() {
-  const now = new Date()
-
   const entries = staticRoutes.map((route) => ({
     url: `${SITE_URL}${route.path}`,
-    lastModified: now,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }))
@@ -29,7 +26,6 @@ export default async function sitemap() {
   for (const project of projects) {
     entries.push({
       url: `${SITE_URL}/work/${project.id}`,
-      lastModified: now,
       changeFrequency: 'monthly',
       priority: 0.7,
     })
@@ -42,11 +38,21 @@ export default async function sitemap() {
       .find({ status: 'published' }, { projection: { slug: 1, publishedAt: 1, updatedAt: 1 } })
       .toArray()
 
+    // Keep the empty Blog index out of the sitemap until it has real posts.
+    if (posts.length > 0) {
+      entries.push({
+        url: `${SITE_URL}/blog`,
+        changeFrequency: 'daily',
+        priority: 0.7,
+      })
+    }
+
     for (const post of posts) {
       if (!post.slug) continue
+      const lastModified = post.updatedAt || post.publishedAt
       entries.push({
         url: `${SITE_URL}/blog/${post.slug}`,
-        lastModified: post.updatedAt || post.publishedAt || now,
+        ...(lastModified ? { lastModified } : {}),
         changeFrequency: 'monthly',
         priority: 0.5,
       })

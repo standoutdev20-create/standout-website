@@ -15,11 +15,22 @@ export async function generateMetadata({ searchParams }) {
   const { tag, page } = await searchParams;
   const filtered = Boolean(tag) || Number(page) > 1;
 
+  // An empty Blog index is a dead end for visitors, so keep it out of search
+  // results until it has published posts.
+  let hasPosts = true;
+  try {
+    const db = await getDb();
+    const { posts } = await listPublishedPosts(db, { page: 1 });
+    hasPosts = posts.length > 0;
+  } catch {
+    hasPosts = true;
+  }
+
   return {
     title: tag ? `Blog — ${tag}` : "Blog",
     description: DESCRIPTION,
     alternates: { canonical: "/blog" },
-    ...(filtered
+    ...(filtered || !hasPosts
       ? { robots: { index: false, follow: true } }
       : {}),
     openGraph: {

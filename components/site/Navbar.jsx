@@ -188,7 +188,7 @@ export default function Navbar() {
               href="/contact"
               className="btn-shine group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-[#0B0F19] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-slate-800"
             >
-              Book a Call
+              Discuss your project
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-blue-600 transition-transform duration-300 group-hover:rotate-45">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
@@ -277,7 +277,7 @@ export default function Navbar() {
                 href="/contact"
                 className="mt-8 flex items-center justify-center gap-2 rounded-full bg-[#0B0F19] px-6 py-4 text-base font-semibold text-white"
               >
-                Book a Call <ArrowUpRight className="h-5 w-5" />
+                Discuss your project <ArrowUpRight className="h-5 w-5" />
               </Link>
 
               <div className="mt-8 grid gap-3 rounded-2xl bg-white/60 p-5 text-sm text-slate-600 ring-1 ring-white/70">

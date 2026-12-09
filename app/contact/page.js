@@ -2,7 +2,7 @@ import ContactClient from './ContactClient'
 import { defaultOgImages, defaultTwitterImages, SITE_URL } from '@/lib/seo'
 const TITLE = 'Contact Us — Start Your Project'
 const DESCRIPTION =
-  'Tell StandoutDev about your website, app, or software project. We reply within 24 hours with next steps and a rough scope.'
+  'Tell StandoutDev about your website, app, or software project. We reply within one business day with next steps and a rough scope.'
 
 export const metadata = {
   title: TITLE,

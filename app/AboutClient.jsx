@@ -10,7 +10,7 @@ const pillars = [
 ];
 
 const milestones = [
-  { when: 'Aug 2026', title: 'StandoutDev founded', text: 'Started in Pune with a mission to build websites, apps and software that stand out.' },
+  { when: '2024', title: 'StandoutDev founded', text: 'Started in Pune with a mission to build websites, apps and software that stand out.' },
   { when: 'Today', title: 'First client projects live', text: 'Projects for Uma Metal Craft, Siddhanath Krupa Physics and Digital Developers are live.' },
   { when: 'Next', title: 'Growing with purpose', text: 'Taking on new projects while giving each client focused attention.' },
 ];

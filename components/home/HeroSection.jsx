@@ -1,6 +1,5 @@
 'use client';
 
-import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowRight, Code2, Gauge, ShieldCheck, Smartphone } from 'lucide-react';
@@ -59,23 +58,8 @@ export default function HeroSection() {
             {...fadeUp(0.15)}
             className="text-[2.6rem] font-extrabold leading-[1.06] tracking-tight text-slate-900 sm:text-6xl lg:text-[4.75rem]"
           >
-            IT Products That Help You
-            <span className="mt-1 flex items-center justify-center gap-[0.18em] whitespace-nowrap sm:mt-2">
-              <span className="text-shimmer">Stand</span>
-              <motion.span
-                initial={{ opacity: 0, scale: 0.2, rotate: -140 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 160, damping: 14, delay: 0.75 }}
-                whileHover={{ rotate: 14, scale: 1.08 }}
-                className="relative inline-block h-[0.92em] w-[1.01em] shrink-0 cursor-default"
-              >
-                <span aria-hidden="true" className="hero-logo-glow absolute inset-[-25%] rounded-full bg-blue-500/35 blur-2xl" />
-                <span className="hero-logo-bob relative block h-full w-full">
-                  <Image src="/images/logo-mark.png" alt="StandoutDev logo" fill priority sizes="120px" className="object-contain drop-shadow-[0_14px_24px_rgba(37,99,235,0.45)]" />
-                </span>
-              </motion.span>
-              <span className="text-shimmer">Out.</span>
-            </span>
+            IT services &amp; digital marketing
+            <span className="mt-1 block text-shimmer sm:mt-2">that help you stand out.</span>
           </motion.h1>
 
           <motion.p

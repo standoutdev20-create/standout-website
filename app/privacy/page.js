@@ -8,7 +8,7 @@ export const metadata = {
 const sections = [
   {
     t: 'Who we are',
-    d: 'Standoutdev (“we”, “us”, or “our”) is an IT solutions company based in Pune, Maharashtra 411052, India. This Privacy Policy explains how we collect, use, store, and share information when you visit standoutdev.co or otherwise interact with us.',
+    d: 'Standoutdev (“we”, “us”, or “our”) is an IT solutions company based in Pune, Maharashtra 411052, India. This Privacy Policy explains how we collect, use, store, and share information when you visit standoutdev.com or otherwise interact with us.',
   },
   {
     t: 'Information we collect',
@@ -52,7 +52,7 @@ const sections = [
   },
   {
     t: 'Contact us',
-    d: 'If you have questions about this Privacy Policy or how we handle your data, contact us at contact@standoutdev.com, call +91 81800 50683, or write to Standoutdev, Pune, Maharashtra 411052, India.',
+    d: 'If you have questions about this Privacy Policy or how we handle your data, contact us at contact@standoutdev.comm, call +91 81800 50683, or write to Standoutdev, Pune, Maharashtra 411052, India.',
   },
 ]
 

@@ -25,9 +25,9 @@ function WorkHero() {
           <div className="lg:col-span-5">
             <Eyebrow>Our work</Eyebrow>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Good ideas.
+              Web development case studies.
               <br />
-              <span className="text-shimmer">Great digital work.</span>
+              <span className="text-shimmer">Built for real businesses.</span>
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
               Websites and digital products we&apos;ve designed and built for real businesses, with thoughtful design, modern technology and a focus on results.

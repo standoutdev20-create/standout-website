@@ -338,6 +338,6 @@ export const clientNames = [
 export const workStats = [
   { value: "03", label: "Featured Projects" },
   { value: "03", label: "Industries" },
-  { value: "2026", label: "Our Journey" },
+  { value: "2024", label: "Our Journey" },
   { value: "100%", label: "Responsive Design" },
 ];
