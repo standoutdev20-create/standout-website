@@ -6,8 +6,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { Toaster } from 'sonner'
-import { LayoutDashboard, FileText, Mail, Menu, X } from 'lucide-react'
-import { ADMIN_DASHBOARD, ADMIN_BLOGS, ADMIN_CONTACTS } from '@/lib/constants/admin'
+import { LayoutDashboard, FileText, Mail, Menu, X, Target, Users, Upload, UserCog } from 'lucide-react'
+import { ADMIN_DASHBOARD, ADMIN_BLOGS, ADMIN_CONTACTS, ADMIN_CRM } from '@/lib/constants/admin'
 import { ConfirmProvider } from './ConfirmProvider'
 import LogoutButton from './LogoutButton'
 
@@ -15,6 +15,11 @@ const navItems = [
   { href: ADMIN_DASHBOARD, label: 'Dashboard', icon: LayoutDashboard, exact: true },
   { href: ADMIN_BLOGS, label: 'Blogs', icon: FileText },
   { href: ADMIN_CONTACTS, label: 'Contact Requests', icon: Mail },
+  { section: 'Lead CRM' },
+  { href: ADMIN_CRM, label: 'Overview', icon: Target, exact: true },
+  { href: `${ADMIN_CRM}/leads`, label: 'Leads', icon: Users },
+  { href: `${ADMIN_CRM}/import`, label: 'Import', icon: Upload },
+  { href: `${ADMIN_CRM}/team`, label: 'Team & Customers', icon: UserCog },
 ]
 
 function Brand() {
@@ -71,8 +76,15 @@ export default function AdminShell({ username, children }) {
             <p className="truncate text-sm font-medium text-slate-800">{username}</p>
           </div>
 
-          <nav className="flex-1 space-y-1 p-3">
-            {navItems.map(({ href, label, icon: Icon, exact }) => {
+          <nav className="flex-1 space-y-1 overflow-y-auto p-3">
+            {navItems.map(({ href, label, icon: Icon, exact, section }) => {
+              if (section) {
+                return (
+                  <p key={section} className="px-4 pb-1 pt-4 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    {section}
+                  </p>
+                )
+              }
               const active = exact ? pathname === href : pathname?.startsWith(href)
               return (
                 <Link

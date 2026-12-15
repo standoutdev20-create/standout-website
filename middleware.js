@@ -17,7 +17,8 @@ export async function middleware(request) {
   if (isLoginApi) return NextResponse.next()
 
   const token = request.cookies.get(ADMIN_COOKIE)?.value
-  const session = await verifySessionToken(token)
+  const payload = await verifySessionToken(token)
+  const session = payload?.role === 'admin' ? payload : null
 
   if (!session) {
     if (isLoginPage) return NextResponse.next()

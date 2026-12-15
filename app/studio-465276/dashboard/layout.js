@@ -9,7 +9,7 @@ export default async function DashboardLayout({ children }) {
   const token = cookieStore.get(ADMIN_COOKIE)?.value
   const session = await verifySessionToken(token)
   // middleware.js already gates this, but don't rely on a single check.
-  if (!session) redirect(ADMIN_BASE)
+  if (session?.role !== 'admin') redirect(ADMIN_BASE)
 
   return <AdminShell username={session.sub || 'Administrator'}>{children}</AdminShell>
 }

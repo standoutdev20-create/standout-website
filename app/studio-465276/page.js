@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
 
           <h1 className="mt-8 text-2xl font-extrabold tracking-tight text-slate-900">Sign in to continue</h1>
           <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            Manage blog posts and review enquiries from the website.
+            Manage blog posts, website enquiries and the lead CRM.
           </p>
 
           <LoginForm />
