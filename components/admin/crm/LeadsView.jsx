@@ -181,6 +181,7 @@ export default function LeadsView({ initial }) {
                         <>
                           <p className="text-slate-700">{l.assignee.name}</p>
                           <p className="text-xs capitalize text-slate-400">{l.assignee.role}</p>
+                          {l.member && <p className="text-xs text-blue-600">Handled by {l.member.name}</p>}
                         </>
                       ) : (
                         <span className="text-slate-400">Unassigned</span>

@@ -1,11 +1,11 @@
 import bcrypt from 'bcryptjs'
 import { json, readBody } from '@/lib/crm/http'
 import { CrmError } from '@/lib/crm/leads'
-import { createMobileToken, withMobileUser } from '@/lib/crm/mobileAuth'
-import { hashPassword, publicUser } from '@/lib/crm/users'
+import { createMobileToken, sessionUser, withMobileUser } from '@/lib/crm/mobileAuth'
+import { hashPassword } from '@/lib/crm/users'
 import { checkRateLimit, recordHit } from '@/lib/rateLimit'
 
-export const GET = withMobileUser(async (_request, { user }) => json({ user: publicUser(user) }))
+export const GET = withMobileUser(async (_request, { user, team }) => json({ user: sessionUser(user, team) }))
 
 export const PATCH = withMobileUser(async (request, { user, collections }) => {
   const body = await readBody(request)

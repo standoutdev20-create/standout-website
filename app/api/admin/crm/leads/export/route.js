@@ -22,6 +22,7 @@ export const GET = handle(async (request) => {
     'Deal value': l.value ?? '',
     'Assigned to': l.assignee?.name || '',
     'Account type': l.assignee?.role || '',
+    'Team member': l.member?.name || '',
     'Data set': l.datasetName || 'Added manually',
     'Next follow-up': when(l.nextFollowUpAt),
     'Last contacted': when(l.lastContactedAt),

@@ -1,10 +1,12 @@
 import { json, query } from '@/lib/crm/http'
 import { leadFilter } from '@/lib/crm/leads'
-import { withMobileUser } from '@/lib/crm/mobileAuth'
+import { leadScope, withMobileUser } from '@/lib/crm/mobileAuth'
 
 export const GET = withMobileUser(async (request, { user, collections }) => {
   const { dayEnd, dayStart } = query(request)
-  const own = { assignedTo: user.id }
+  const own = leadScope(user)
+  // A customer is not reminded about leads they have handed to someone else.
+  const mine = user.role === 'customer' ? { ...own, memberId: null } : own
   const match = (params) => ({ ...leadFilter({ ...params, dayEnd }), ...own })
   const since = new Date(dayStart || Date.now() - 24 * 3600 * 1000)
 
@@ -21,7 +23,7 @@ export const GET = withMobileUser(async (request, { user, collections }) => {
     }),
     // Feeds the on-device reminders.
     collections.leads
-      .find({ ...own, nextFollowUpAt: { $gt: new Date() } }, { projection: { _id: 0, id: 1, name: 1, phone: 1, nextFollowUpAt: 1 } })
+      .find({ ...mine, nextFollowUpAt: { $gt: new Date() } }, { projection: { _id: 0, id: 1, name: 1, phone: 1, nextFollowUpAt: 1 } })
       .sort({ nextFollowUpAt: 1 })
       .limit(50)
       .toArray(),

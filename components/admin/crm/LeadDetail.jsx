@@ -81,6 +81,7 @@ export default function LeadDetail({ id }) {
     ['City', lead.city],
     ['Source', lead.source],
     ['Deal value', money(lead.value)],
+    ['Team member', lead.member?.name],
     ['Data set', lead.datasetName || 'Added manually'],
     ['Added', formatWhen(lead.createdAt)],
     ['Last contact', formatWhen(lead.lastContactedAt)],
@@ -156,7 +157,7 @@ export default function LeadDetail({ id }) {
                 <span className="absolute -left-[23px] top-1.5 h-2 w-2 rounded-full bg-cyan-500" />
                 <p className="whitespace-pre-wrap text-sm text-slate-700">{describeActivity(a)}</p>
                 <p className="text-xs text-slate-400">
-                  {a.userName}{a.userRole !== 'admin' ? ` (${a.userRole})` : ''} · {formatWhen(a.at)}
+                  {a.userName}{a.userRole !== 'admin' ? ` (${a.userRole === 'member' ? 'team member' : a.userRole})` : ''} · {formatWhen(a.at)}
                 </p>
               </li>
             ))}

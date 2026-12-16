@@ -33,6 +33,12 @@ export const DELETE = handle(async (_request, { id }) => {
   if (!user) throw new CrmError('Account not found.', 404)
   const owned = await collections.leads.find({ assignedTo: id }, { projection: { id: 1 } }).toArray()
   await assignLeads(collections, owned.map((l) => l.id), [], ADMIN_ACTOR)
+  if (user.role === 'customer') {
+    // Their team goes with them.
+    await collections.users.deleteMany({ role: 'member', ownerId: id })
+    await collections.teams.deleteOne({ ownerId: id })
+  }
+  if (user.role === 'member') await collections.leads.updateMany({ memberId: id }, { $set: { memberId: null } })
   await collections.users.deleteOne({ id })
   return json({ unassigned: owned.length })
 })

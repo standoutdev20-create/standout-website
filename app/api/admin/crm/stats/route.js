@@ -33,7 +33,7 @@ export const GET = handle(async (request) => {
       { $match: { at: { $gte: dayStart }, userRole: { $ne: 'admin' }, type: { $in: ['call', 'whatsapp', 'sms', 'email', 'meeting', 'note'] } } },
       { $group: { _id: '$userId', count: { $sum: 1 } } },
     ]).toArray(),
-    users.find({}).sort({ name: 1 }).toArray(),
+    users.find({ role: { $ne: 'member' } }).sort({ name: 1 }).toArray(),
     activities.aggregate([
       { $sort: { at: -1 } },
       { $match: { userRole: { $ne: 'admin' } } },
