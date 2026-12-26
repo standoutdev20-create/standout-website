@@ -17,92 +17,99 @@ const stats = [
 ];
 
 
+
 function WorkCategoryShowcase({ onSelect }) {
   const categories = [
     {
-      id: 'development',
-      title: 'Development',
-      description: 'Build modern, scalable and high-performing web solutions.',
-      color: 'blue',
+      id: "development",
+      title: "Development",
+      description:
+        "Build modern, scalable and high-performing web solutions.",
       features: [
-        'Web & Mobile Applications',
-        'Custom Web Development',
-        'UI/UX Focused Development',
-        'API Integration & Backend Solutions',
+        "Web & Mobile Applications",
+        "Custom Web Development",
+        "UI/UX Focused Development",
+        "API Integration & Backend Solutions",
       ],
     },
     {
-      id: 'marketing',
-      title: 'Marketing',
-      description: 'Grow your brand and reach your audience effectively.',
-      color: 'purple',
+      id: "marketing",
+      title: "Marketing",
+      description:
+        "Grow your brand and reach your audience effectively.",
       features: [
-        'Digital Marketing Strategy',
-        'SEO & Content Marketing',
-        'Social Media Management',
-        'Brand Growth & Engagement',
+        "Digital Marketing Strategy",
+        "SEO & Content Marketing",
+        "Social Media Management",
+        "Brand Growth & Engagement",
       ],
     },
   ];
 
   return (
-    <section className="bg-white px-5 pb-16 pt-16 sm:pt-20">
-      <div className="mx-auto max-w-7xl">
+    <section className="bg-white px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
+      <div className="mx-auto max-w-[1440px]">
 
-        {/* Heading */}
+        {/* Hero Heading */}
         <div className="mb-10 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 shadow-sm">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 shadow-sm">
             <span className="h-2 w-2 rounded-full bg-blue-600" />
             Our Work
           </span>
 
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-extrabold leading-tight tracking-tight text-[#0B1530] sm:text-5xl lg:text-6xl">
+          <h1 className="mx-auto mt-5 max-w-5xl text-4xl font-extrabold leading-[1.05] tracking-tight text-[#0B1530] sm:text-5xl lg:text-[60px]">
             Development & Marketing
-            <span className="block text-blue-600">
+            <span className="block text-[#2868ED]">
               Solutions
             </span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
             Two powerful services to grow your business — build amazing products
             and get them in front of the right audience.
           </p>
         </div>
 
-        {/* Two Cards */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        {/* Service Cards */}
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
 
           {/* Development Card */}
-          <div className="group relative min-h-[440px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_10px_40px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9">
+          <article className="group relative min-h-[490px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_8px_35px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(15,23,42,0.09)] sm:p-9">
 
-            <div className="relative z-10 max-w-[55%]">
+            {/* Development Content */}
+            <div className="relative z-20 w-full max-w-[52%]">
 
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-blue-100 text-blue-600">
+              <div className="flex h-[82px] w-[82px] items-center justify-center rounded-[22px] bg-blue-100 text-blue-600">
                 <Code2 size={43} strokeWidth={2.2} />
               </div>
 
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-[40px]">
                 Development
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Build modern, scalable and high-performing web solutions.
+                {categories[0].description}
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-7 space-y-3">
                 {categories[0].features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-blue-600 p-1 text-white" />
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-700"
+                  >
+                    <Check className="h-5 w-5 shrink-0 rounded-full bg-blue-600 p-1 text-white" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <button
-                onClick={() => onSelect('development')}
+                type="button"
+                onClick={() => onSelect("development")}
                 className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#0B1530] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-blue-700"
               >
                 Explore Development
+
                 <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition-transform group-hover:translate-x-0.5">
                   <ArrowRight size={21} />
                 </span>
@@ -110,108 +117,85 @@ function WorkCategoryShowcase({ onSelect }) {
             </div>
 
             {/* Development Illustration */}
-            <div className="pointer-events-none absolute -right-5 top-10 flex h-[330px] w-[55%] items-center justify-center rounded-full bg-blue-50/80 sm:-right-3">
-
-              <div className="absolute right-8 top-4 rounded-2xl bg-white p-4 text-cyan-500 shadow-lg">
-                <Atom size={38} />
-              </div>
-
-              <div className="absolute right-12 top-24 rounded-xl bg-yellow-100 p-3 font-bold text-yellow-700 shadow-md">
-                JS
-              </div>
-
-              <div className="absolute bottom-14 right-5 rounded-xl bg-white p-3 text-blue-600 shadow-lg">
-                <Braces size={35} />
-              </div>
-
-              <div className="absolute bottom-7 left-8 rounded-xl bg-white p-3 text-blue-500 shadow-lg">
-                <Code2 size={30} />
-              </div>
-
-              <div className="relative z-10 w-[85%] -rotate-6 rounded-2xl border-[7px] border-slate-700 bg-slate-800 p-2 shadow-2xl transition-transform duration-500 group-hover:rotate-0">
-                <div className="rounded-lg bg-[#101827] p-4">
-                  <div className="mb-4 flex gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-red-400" />
-                    <span className="h-2 w-2 rounded-full bg-yellow-400" />
-                    <span className="h-2 w-2 rounded-full bg-green-400" />
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-2 w-2/3 rounded bg-blue-400" />
-                    <div className="h-2 w-4/5 rounded bg-purple-400" />
-                    <div className="h-2 w-1/2 rounded bg-green-400" />
-                    <div className="h-2 w-3/4 rounded bg-yellow-400" />
-                    <div className="h-2 w-2/5 rounded bg-pink-400" />
-                    <div className="h-2 w-3/5 rounded bg-blue-300" />
-                  </div>
-                </div>
+            <div className="pointer-events-none absolute right-0 top-5 flex h-[365px] w-[52%] items-center justify-center rounded-full bg-blue-50/80">
+              <div className="relative h-full w-full">
+                <Image
+                  src="/images/development.png"
+                  alt="Development Illustration"
+                  fill
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                  priority
+                />
               </div>
             </div>
-          </div>
+
+          </article>
 
           {/* Marketing Card */}
-          <div className="group relative min-h-[440px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_10px_40px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9">
+          <article className="group relative min-h-[490px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_8px_35px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(15,23,42,0.09)] sm:p-9">
 
-            <div className="relative z-10 max-w-[55%]">
+            {/* Marketing Content */}
+            <div className="relative z-20 w-full max-w-[52%]">
 
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-purple-100 text-purple-600">
+              <div className="flex h-[82px] w-[82px] items-center justify-center rounded-[22px] bg-purple-100 text-purple-600">
                 <Megaphone size={43} strokeWidth={2.2} />
               </div>
 
-              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-[40px]">
                 Marketing
               </h2>
 
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Grow your brand and reach your audience effectively.
+                {categories[1].description}
               </p>
 
-              <ul className="mt-6 space-y-3">
+              <ul className="mt-7 space-y-3">
                 {categories[1].features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sm font-medium text-slate-700">
-                    <Check className="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-purple-600 p-1 text-white" />
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-700"
+                  >
+                    <Check className="h-5 w-5 shrink-0 rounded-full bg-purple-600 p-1 text-white" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <button
-                onClick={() => onSelect('marketing')}
+                type="button"
+                onClick={() => onSelect("marketing")}
                 className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#0B1530] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-purple-700"
               >
                 Explore Marketing
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition-transform group-hover:translate-x-0.5">
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 transition-transform group-hover:translate-x-0.5">
                   <ArrowRight size={21} />
                 </span>
               </button>
             </div>
 
             {/* Marketing Illustration */}
-            <div className="pointer-events-none absolute -right-5 top-10 flex h-[330px] w-[55%] items-center justify-center rounded-full bg-purple-50/80 sm:-right-3">
-
-              <div className="absolute right-9 top-5 rotate-6 rounded-2xl bg-white p-4 text-blue-600 shadow-lg">
-                <ChartNoAxesCombined size={43} />
+            <div className="pointer-events-none absolute right-0 top-5 flex h-[365px] w-[52%] items-center justify-center rounded-full bg-purple-50/80">
+              <div className="relative h-full w-full">
+                <Image
+                  src="/images/marketing.png"
+                  alt="Marketing Illustration"
+                  fill
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                />
               </div>
-
-              <div className="absolute right-8 top-32 rounded-2xl bg-white p-3 text-pink-500 shadow-lg">
-                <Instagram size={35} />
-              </div>
-
-              <div className="absolute bottom-8 right-10 rounded-full bg-red-100 p-4 text-red-500 shadow-md">
-                <Target size={43} />
-              </div>
-
-              <div className="relative z-10 -rotate-12 text-purple-600 transition-transform duration-500 group-hover:rotate-0">
-                <Megaphone size={150} strokeWidth={1.5} />
-              </div>
-
             </div>
-          </div>
+
+          </article>
 
         </div>
       </div>
     </section>
   );
 }
+
 
 
 function ProjectCard({ project, featured }) {
