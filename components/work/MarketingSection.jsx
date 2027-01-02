@@ -1,118 +1,38 @@
+import { Instagram } from 'lucide-react';
+import SocialPhone from '@/components/work/SocialPhone';
+import marketingProjects from '@/components/work/marketingData';
+import { Container, Section, SectionHeader, cx } from '@/components/site/ui';
 
-"use client";
-
-import Image from "next/image";
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowUpRight, Instagram, CheckCircle2 } from "lucide-react";
-
-import marketingProjects from "./marketingData";
+const glows = ['bg-emerald-500/40', 'bg-violet-500/45', 'bg-amber-500/35', 'bg-rose-500/35'];
 
 export default function MarketingSection() {
   return (
-    <section id="marketing" className="py-20 px-5 md:px-10">
-      <div className="max-w-7xl mx-auto">
-
-        {/* Section Heading */}
-        <div className="text-center mb-14">
-          <span className="text-blue-600 font-semibold text-sm tracking-widest uppercase">
-            Our Marketing Work
-          </span>
-
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-900 mt-4">
-            Marketing Projects
-            <span className="text-blue-600"> That Grow Brands.</span>
-          </h2>
-
-          <p className="text-slate-500 mt-5 max-w-2xl mx-auto text-lg">
-            Creative campaigns, engaging content and strategic marketing
-            solutions that help businesses build their digital presence.
-          </p>
-        </div>
-
-        {/* Project Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {marketingProjects.map((project, index) => (
-            <motion.article
-              key={project.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
-            >
-
-              {/* Project Image */}
-              {/* Project Image */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-3xl bg-slate-50">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-4 py-2 text-xs font-semibold text-slate-900 shadow-sm backdrop-blur-md">
-                  Marketing Project
-                </span>
+    <Section tone="dark" id="marketing" className="scroll-mt-20 overflow-hidden">
+      <Container>
+        <SectionHeader dark eyebrow="Marketing" title="Feeds that get" accent="brands noticed." description="Social media, ads and content, as your customers see them." />
+        <div className="mt-16 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-4">
+          {marketingProjects.map((project, i) => (
+            <article key={project.id} className={cx('group flex flex-col items-center text-center', i % 2 === 1 && 'lg:pt-14')}>
+              <div className="relative w-full max-w-[250px]">
+                <div aria-hidden="true" className={cx('absolute inset-6 rounded-full blur-[70px] transition-opacity duration-500 group-hover:opacity-100 lg:opacity-70', glows[i % glows.length])} />
+                <SocialPhone id={project.id} title={project.title} className="w-full transition-transform duration-500 group-hover:-translate-y-4" />
               </div>
-
-              {/* Project Details */}
-              <div className="p-7">
-
-                <p className="text-blue-600 text-sm font-semibold mb-2">
-                  {project.category}
-                </p>
-
-                <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                  {project.title}
-                </h3>
-
-                <p className="text-slate-600 leading-relaxed mb-6">
-                  {project.description}
-                </p>
-
-                {/* Services */}
-                <div className="flex flex-wrap gap-2 mb-7">
-                  {project.services.map((service) => (
-                    <span
-                      key={service}
-                      className="flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 px-3 py-2 rounded-full"
-                    >
-                      <CheckCircle2 size={13} className="text-blue-600" />
-                      {service}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Buttons */}
-                <div className="flex flex-wrap items-center gap-3">
-
-                  <Link
-                    href={`/work/marketing/${project.id}`}
-                    className="inline-flex items-center gap-2 bg-slate-950 text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-blue-600 transition-colors"
-                  >
-                    View Case Study
-                    <ArrowUpRight size={17} />
-                  </Link>
-
-                  <a
-                    href={project.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 border border-slate-300 text-slate-800 px-5 py-3 rounded-full text-sm font-semibold hover:border-blue-600 hover:text-blue-600 transition-colors"
-                  >
-                    <Instagram size={17} />
-                    Instagram
-                  </a>
-
-                </div>
-              </div>
-            </motion.article>
+              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.14em] text-blue-400">{project.category}</p>
+              <h3 className="mt-2 text-xl font-bold text-white">{project.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-400">{project.description}</p>
+              <ul className="mt-4 flex flex-wrap justify-center gap-1.5">
+                {project.services.map((service) => (
+                  <li key={service} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300">{service}</li>
+                ))}
+              </ul>
+              <div className="flex-1" />
+              <a href={project.instagram} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-blue-600 hover:text-white">
+                <Instagram size={16} /> View on Instagram
+              </a>
+            </article>
           ))}
         </div>
-      </div>
-    </section>
+      </Container>
+    </Section>
   );
 }

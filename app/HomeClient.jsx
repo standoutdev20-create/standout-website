@@ -4,6 +4,7 @@ import ServicesSection from '@/components/home/ServicesSection';
 import ApproachSection from '@/components/home/ApproachSection';
 import AppShowcase from '@/components/site/AppShowcase';
 import SelectedWork from '@/components/home/SelectedWork';
+import MarketingSamples from '@/components/home/MarketingSamples';
 import HowWeWorkSection from '@/components/home/HowWeWorkSection';
 import WhyStandoutDev from '@/components/home/WhyStandoutDev';
 import PricingSection from '@/components/home/PricingSection';
@@ -20,6 +21,7 @@ export default function HomeClient() {
       <AppShowcase eyebrow="What we build" title="Built for every screen." accent="Designed to convert." />
       <ApproachSection />
       <SelectedWork />
+      <MarketingSamples />
       <HowWeWorkSection />
       <WhyStandoutDev />
       <PricingSection />

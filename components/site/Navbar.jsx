@@ -108,7 +108,8 @@ export default function Navbar() {
     closeTimer.current = setTimeout(() => setMegaOpen(false), 120)
   }
 
-  const solid = scrolled || open
+  // /work opens on a dark hero, where the see-through bar is hard to read.
+  const solid = scrolled || open || pathname === '/work'
 
   return (
     <header className="fixed inset-x-0 top-0 z-[100]">

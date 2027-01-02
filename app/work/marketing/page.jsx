@@ -1,5 +1,6 @@
-import WorkClient from "../../WorkClient";
+import { redirect } from "next/navigation";
 
+// Everything now lives on one page; keep old links working.
 export default function MarketingPage() {
-  return <WorkClient showMarketingOnly />;
+  redirect("/work#marketing");
 }
