@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Layers, MonitorSmartphone, Sparkles } from 'lucide-react';
+import {ArrowUpRight,ArrowRight,Layers,MonitorSmartphone,Sparkles,Code2,Megaphone,Laptop,ChartNoAxesCombined,Instagram,Target,Check,Braces,Atom,} from 'lucide-react';
 import { projects, filters } from '@/components/work/projectsData';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { BrowserFrame, ButtonLink, Container, CTABand, Eyebrow, HeroBackdrop, Section, SectionHeader, cx } from '@/components/site/ui';
+import MarketingSection from "@/components/work/MarketingSection";
 
 const stats = [
   { value: String(projects.length).padStart(2, '0'), label: 'Live projects' },
@@ -15,73 +16,187 @@ const stats = [
   { value: '100%', label: 'Responsive builds' },
 ];
 
-function WorkHero() {
-  const [a, b, c] = projects;
-  return (
-    <section data-no-reveal className="relative overflow-hidden bg-white pb-20 pt-32 sm:pb-28 sm:pt-36 lg:pt-40">
-      <HeroBackdrop />
-      <Container className="relative">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Eyebrow>Our work</Eyebrow>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-              Web development case studies.
-              <br />
-              <span className="text-shimmer">Built for real businesses.</span>
-            </h1>
-            <p className="mt-6 max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">
-              Websites and digital products we&apos;ve designed and built for real businesses, with thoughtful design, modern technology and a focus on results.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="#projects">Explore projects</ButtonLink>
-              <ButtonLink href="/contact" variant="secondary">
-                Start a project
-              </ButtonLink>
-            </div>
-            <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-slate-200 pt-8">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dt className="text-xs text-slate-500 sm:text-sm">{s.label}</dt>
-                  <dd className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
 
-          {/* Fanned screenshots */}
-          <div className="relative lg:col-span-7">
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-2xl">
-              <motion.div
-                initial={{ opacity: 0, y: 40, rotate: -6 }}
-                animate={{ opacity: 1, y: 0, rotate: -6 }}
-                transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 top-[8%] w-[62%]"
-              >
-                <BrowserFrame src={b.thumbnail} alt={b.title} sizes="40vw" />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 40, rotate: 6 }}
-                animate={{ opacity: 1, y: 0, rotate: 6 }}
-                transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute right-0 top-[4%] w-[62%]"
-              >
-                <BrowserFrame src={c.thumbnail} alt={c.title} sizes="40vw" dark />
-              </motion.div>
-              <motion.div
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute bottom-0 left-1/2 w-[78%] -translate-x-1/2"
-              >
-                <BrowserFrame src={a.thumbnail} alt={a.title} url={a.url} sizes="55vw" priority />
-              </motion.div>
-            </div>
-          </div>
+
+function WorkCategoryShowcase({ onSelect }) {
+  const categories = [
+    {
+      id: "development",
+      title: "Development",
+      description:
+        "Build modern, scalable and high-performing web solutions.",
+      features: [
+        "Web & Mobile Applications",
+        "Custom Web Development",
+        "UI/UX Focused Development",
+        "API Integration & Backend Solutions",
+      ],
+    },
+    {
+      id: "marketing",
+      title: "Marketing",
+      description:
+        "Grow your brand and reach your audience effectively.",
+      features: [
+        "Digital Marketing Strategy",
+        "SEO & Content Marketing",
+        "Social Media Management",
+        "Brand Growth & Engagement",
+      ],
+    },
+  ];
+
+  return (
+    <section className="bg-white px-5 pb-20 pt-24 sm:px-8 sm:pt-28">
+      <div className="mx-auto max-w-[1440px]">
+
+        {/* Hero Heading */}
+        <div className="mb-10 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-600 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-blue-600" />
+            Our Work
+          </span>
+
+          <h1 className="mx-auto mt-5 max-w-5xl text-4xl font-extrabold leading-[1.05] tracking-tight text-[#0B1530] sm:text-5xl lg:text-[60px]">
+            Development & Marketing
+            <span className="block text-[#2868ED]">
+              Solutions
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-500 sm:text-lg">
+            Two powerful services to grow your business — build amazing products
+            and get them in front of the right audience.
+          </p>
         </div>
-      </Container>
+
+        {/* Service Cards */}
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+
+          {/* Development Card */}
+          <article className="group relative min-h-[490px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_8px_35px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(15,23,42,0.09)] sm:p-9">
+
+            {/* Development Content */}
+            <div className="relative z-20 w-full max-w-[52%]">
+
+              <div className="flex h-[82px] w-[82px] items-center justify-center rounded-[22px] bg-blue-100 text-blue-600">
+                <Code2 size={43} strokeWidth={2.2} />
+              </div>
+
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-[40px]">
+                Development
+              </h2>
+
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {categories[0].description}
+              </p>
+
+              <ul className="mt-7 space-y-3">
+                {categories[0].features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-700"
+                  >
+                    <Check className="h-5 w-5 shrink-0 rounded-full bg-blue-600 p-1 text-white" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                onClick={() => onSelect("development")}
+                className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#0B1530] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-blue-700"
+              >
+                Explore Development
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-600 transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight size={21} />
+                </span>
+              </button>
+            </div>
+
+            {/* Development Illustration */}
+            <div className="pointer-events-none absolute right-0 top-5 flex h-[365px] w-[52%] items-center justify-center rounded-full bg-blue-50/80">
+              <div className="relative h-full w-full">
+                <Image
+                  src="/images/development.png"
+                  alt="Development Illustration"
+                  fill
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                  priority
+                />
+              </div>
+            </div>
+
+          </article>
+
+          {/* Marketing Card */}
+          <article className="group relative min-h-[490px] overflow-hidden rounded-[28px] border border-slate-100 bg-white p-7 shadow-[0_8px_35px_rgba(15,23,42,0.045)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(15,23,42,0.09)] sm:p-9">
+
+            {/* Marketing Content */}
+            <div className="relative z-20 w-full max-w-[52%]">
+
+              <div className="flex h-[82px] w-[82px] items-center justify-center rounded-[22px] bg-purple-100 text-purple-600">
+                <Megaphone size={43} strokeWidth={2.2} />
+              </div>
+
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-[#0B1530] sm:text-[40px]">
+                Marketing
+              </h2>
+
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                {categories[1].description}
+              </p>
+
+              <ul className="mt-7 space-y-3">
+                {categories[1].features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-center gap-3 whitespace-nowrap text-sm font-medium text-slate-700"
+                  >
+                    <Check className="h-5 w-5 shrink-0 rounded-full bg-purple-600 p-1 text-white" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                type="button"
+                onClick={() => onSelect("marketing")}
+                className="mt-8 inline-flex items-center gap-4 rounded-full bg-[#0B1530] py-1.5 pl-5 pr-1.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-purple-700"
+              >
+                Explore Marketing
+
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight size={21} />
+                </span>
+              </button>
+            </div>
+
+            {/* Marketing Illustration */}
+            <div className="pointer-events-none absolute right-0 top-5 flex h-[365px] w-[52%] items-center justify-center rounded-full bg-purple-50/80">
+              <div className="relative h-full w-full">
+                <Image
+                  src="/images/marketing.png"
+                  alt="Marketing Illustration"
+                  fill
+                  sizes="(min-width: 1024px) 26vw, 100vw"
+                  className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
     </section>
   );
 }
+
+
 
 function ProjectCard({ project, featured }) {
   return (
@@ -268,21 +383,67 @@ function Industries() {
   );
 }
 
-export default function WorkClient() {
+
+export default function WorkClient({
+  showDevelopmentOnly = false,
+  showMarketingOnly = false,
+}) {
   const router = useRouter();
 
-  // Old deep links like /work?project=uma-metals now live at /work/uma-metals
+  // Old deep links like /work?project=uma-metals
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('project');
-    if (id && projects.some((p) => p.id === id)) router.replace(`/work/${id}`);
-  }, [router]);
+    if (showDevelopmentOnly || showMarketingOnly) return;
 
+    const id = new URLSearchParams(window.location.search).get('project');
+
+    if (id && projects.some((p) => p.id === id)) {
+      router.replace(`/work/${id}`);
+    }
+  }, [router, showDevelopmentOnly, showMarketingOnly]);
+
+  // Development page
+  if (showDevelopmentOnly) {
+    return (
+      <>
+        <Projects />
+        <Industries />
+
+        <CTABand
+          title="Have a project in mind?"
+          accent="Let's build it."
+          secondary={{ href: "/services", label: "Our services" }}
+        />
+      </>
+    );
+  }
+
+  // Marketing page
+  if (showMarketingOnly) {
+    return (
+      <>
+        <MarketingSection />
+
+        <CTABand
+          title="Have a project in mind?"
+          accent="Let's build it."
+          secondary={{ href: "/services", label: "Our services" }}
+        />
+      </>
+    );
+  }
+
+  // Main Work page
   return (
     <>
-      <WorkHero />
-      <Projects />
-      <Industries />
-      <CTABand title="Have a project in mind?" accent="Let's build it." secondary={{ href: '/services', label: 'Our services' }} />
+      <WorkCategoryShowcase
+        onSelect={(category) => router.push(`/work/${category}`)}
+      />
+
+      <CTABand
+        title="Have a project in mind?"
+        accent="Let's build it."
+        secondary={{ href: "/services", label: "Our services" }}
+      />
     </>
   );
 }
