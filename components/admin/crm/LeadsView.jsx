@@ -3,8 +3,9 @@
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { toast } from 'sonner'
-import { Plus, Download, Upload } from 'lucide-react'
+import { Plus, Download, Upload, X } from 'lucide-react'
 import { PRIORITIES, STATUSES } from '@/lib/crm/constants'
+import { regionLabel } from '@/lib/crm/region'
 import { ADMIN_CRM } from '@/lib/constants/admin'
 import { useConfirm } from '../ConfirmProvider'
 import AssignDialog from './AssignDialog'
@@ -14,12 +15,22 @@ import {
   primaryButton, secondaryButton, useApi,
 } from './shared'
 
-const FILTER_KEYS = ['q', 'status', 'priority', 'assigned', 'dataset', 'followUp']
+const FILTER_KEYS = ['q', 'status', 'priority', 'assigned', 'dataset', 'followUp', 'scope', 'place', 'campaign', 'platform', 'contact', 'since', 'until']
+
+const LOCATIONS = [['', 'All locations'], ['national', 'Indian'], ['international', 'International'], ['unknown', 'Unknown'], ['custom', 'Custom place']]
+
+/** Midnight at the start of "2027-01-02" (plus `days`), in the admin's time zone. */
+const midnight = (value, days = 0) => {
+  const [y, m, d] = value.split('-').map(Number)
+  return new Date(y, m - 1, d + days).toISOString()
+}
 
 export default function LeadsView({ initial }) {
   const confirm = useConfirm()
   const [filters, setFilters] = useState(() => Object.fromEntries(FILTER_KEYS.map((k) => [k, initial[k] || ''])))
   const [search, setSearch] = useState(filters.q)
+  const [place, setPlace] = useState(filters.place)
+  const [custom, setCustom] = useState(Boolean(filters.place))
   const [sort, setSort] = useState('recent')
   const [page, setPage] = useState(1)
   const [selected, setSelected] = useState([])
@@ -43,13 +54,38 @@ export default function LeadsView({ initial }) {
     return () => clearTimeout(timer)
   }, [search]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (place === filters.place) return
+    const timer = setTimeout(() => update('place', place), 300)
+    return () => clearTimeout(timer)
+  }, [place]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const location = custom ? 'custom' : filters.scope
+  function chooseLocation(value) {
+    setCustom(value === 'custom')
+    setPlace('')
+    update('place', '')
+    update('scope', value === 'custom' ? '' : value)
+  }
+  function clearFilters() {
+    setSearch('')
+    setPlace('')
+    setCustom(false)
+    setFilters(Object.fromEntries(FILTER_KEYS.map((k) => [k, ''])))
+    setPage(1)
+    clearSelection()
+  }
+
   const dayEnd = useMemo(() => new Date(new Date().setHours(23, 59, 59, 999)).toISOString(), [])
-  const active = { ...Object.fromEntries(Object.entries(filters).filter(([, v]) => v)), dayEnd }
+  const { since, until, ...chosen } = Object.fromEntries(Object.entries(filters).filter(([, v]) => v))
+  const active = { ...chosen, ...(since && { from: midnight(since) }), ...(until && { to: midnight(until, 1) }), dayEnd }
   const queryString = new URLSearchParams(active).toString()
 
   const { data, error, mutate } = useApi(`/api/admin/crm/leads?${queryString}&sort=${sort}&page=${page}&limit=50`)
   const { data: people } = useApi('/api/admin/crm/users')
   const { data: sets } = useApi('/api/admin/crm/datasets')
+  const [zone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone)
+  const { data: facets } = useApi(`/api/admin/crm/leads/facets?tz=${encodeURIComponent(zone)}`)
 
   const items = data?.items || []
   const count = allMatching ? data?.total || 0 : selected.length
@@ -96,19 +132,66 @@ export default function LeadsView({ initial }) {
         <button type="button" className={primaryButton} onClick={() => setAdding(true)}><Plus size={16} /> Add lead</button>
       </PageHeader>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <input className={`${filterClass} w-64`} placeholder="Search name, phone, email, company…" value={search} onChange={(e) => setSearch(e.target.value)} />
-        {select('status', 'All statuses', STATUSES.map((s) => [s.value, s.label]))}
-        {select('priority', 'All priorities', PRIORITIES.map((p) => [p.value, p.label]))}
-        {select('assigned', 'Everyone', [['none', 'Unassigned'], ...(people?.users || []).map((u) => [u.id, `${u.name} (${u.role})`])])}
-        {select('dataset', 'All data sets', [['manual', 'Added manually'], ...(sets?.datasets || []).map((d) => [d.id, d.name])])}
-        {select('followUp', 'Any follow-up', [['overdue', 'Overdue'], ['today', 'Due later today'], ['upcoming', 'Upcoming'], ['any', 'Has a follow-up']])}
-        <select aria-label="Sort" className={filterClass} value={sort} onChange={(e) => { setSort(e.target.value); setPage(1) }}>
-          <option value="recent">Newest first</option>
-          <option value="updated">Recently updated</option>
-          <option value="name">Name A–Z</option>
-          <option value="followUp">Follow-up date</option>
-        </select>
+      <div className={`${card} mt-6 space-y-3 p-4`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <div role="group" aria-label="Location" className="inline-flex flex-wrap rounded-lg bg-slate-100 p-1">
+            {LOCATIONS.map(([value, text]) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={location === value}
+                className={`rounded-md px-3 py-1.5 text-sm font-medium ${location === value ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+                onClick={() => chooseLocation(value)}
+              >
+                {text}
+                {facets?.scopes[value] !== undefined && <span className="ml-1.5 text-xs text-slate-400">{facets.scopes[value]}</span>}
+              </button>
+            ))}
+          </div>
+          {custom && (
+            <>
+              <input
+                className={`${filterClass} w-72`}
+                list="lead-places"
+                aria-label="Place"
+                placeholder="City, state or country — commas for several"
+                value={place}
+                onChange={(e) => setPlace(e.target.value)}
+              />
+              <datalist id="lead-places">
+                {facets?.places.map((p) => <option key={p.value} value={p.value}>{p.count} leads</option>)}
+              </datalist>
+            </>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <input className={`${filterClass} w-64`} placeholder="Search name, phone, email, company…" value={search} onChange={(e) => setSearch(e.target.value)} />
+          {select('status', 'All statuses', STATUSES.map((s) => [s.value, s.label]))}
+          {select('priority', 'All priorities', PRIORITIES.map((p) => [p.value, p.label]))}
+          {select('assigned', 'Everyone', [['none', 'Unassigned'], ...(people?.users || []).map((u) => [u.id, `${u.name} (${u.role})`])])}
+          {select('campaign', 'All campaigns', (facets?.campaigns || []).map((c) => [c.value, `${c.value} (${c.count})`]))}
+          {select('platform', 'All platforms', (facets?.platforms || []).map((p) => [p.value, `${p.value} (${p.count})`]))}
+          {select('dataset', 'All data sets', [['manual', 'Added manually'], ...(sets?.datasets || []).map((d) => [d.id, d.name])])}
+          {select('followUp', 'Any follow-up', [['overdue', 'Overdue'], ['today', 'Due later today'], ['upcoming', 'Upcoming'], ['any', 'Has a follow-up']])}
+          {select('contact', 'Any contact info', [['phone', 'Has a phone'], ['email', 'Has an email']])}
+          {[['since', 'Received from'], ['until', 'to']].map(([key, label]) => (
+            <label key={key} className="flex items-center gap-1.5 text-sm text-slate-500">
+              {label}
+              <input type="date" className={filterClass} value={filters[key]} onChange={(e) => update(key, e.target.value)} />
+            </label>
+          ))}
+          <select aria-label="Sort" className={filterClass} value={sort} onChange={(e) => { setSort(e.target.value); setPage(1) }}>
+            <option value="recent">Newest first</option>
+            <option value="updated">Recently updated</option>
+            <option value="name">Name A–Z</option>
+            <option value="followUp">Follow-up date</option>
+          </select>
+          {FILTER_KEYS.some((k) => filters[k]) && (
+            <button type="button" className="inline-flex items-center gap-1 px-2 text-sm font-medium text-blue-700" onClick={clearFilters}>
+              <X size={14} /> Clear filters
+            </button>
+          )}
+        </div>
       </div>
       <LoadError error={error} />
 
@@ -130,10 +213,10 @@ export default function LeadsView({ initial }) {
 
       <div className="mt-4">
         {data && !items.length ? (
-          <Empty>No leads here. Import a sheet or add one manually.</Empty>
+          <Empty>{FILTER_KEYS.some((k) => filters[k]) ? 'No leads match these filters.' : 'No leads here. Import a sheet or add one manually.'}</Empty>
         ) : (
           <div className={`${card} overflow-x-auto`}>
-            <table className="w-full min-w-[820px] text-sm">
+            <table className="w-full min-w-[1100px] text-sm">
               <thead className="border-b border-slate-100 text-left text-xs uppercase tracking-wider text-slate-400">
                 <tr>
                   <th className="w-10 px-4 py-3">
@@ -148,7 +231,7 @@ export default function LeadsView({ initial }) {
                       }}
                     />
                   </th>
-                  {['Lead', 'Status', 'Priority', 'Assigned to', 'Next follow-up', 'Last contact'].map((h) => (
+                  {['Lead', 'Location', 'Campaign', 'Received', 'Status', 'Priority', 'Assigned to', 'Next follow-up', 'Last contact'].map((h) => (
                     <th key={h} className="px-4 py-3 font-medium">{h}</th>
                   ))}
                 </tr>
@@ -172,8 +255,17 @@ export default function LeadsView({ initial }) {
                       <Link href={`${ADMIN_CRM}/leads/${l.id}`} className="font-medium text-slate-800 hover:text-blue-600">
                         {l.name || l.phone || l.email}
                       </Link>
-                      <p className="text-xs text-slate-400">{[l.phone, l.company, l.city].filter(Boolean).join(' · ')}</p>
+                      <p className="text-xs text-slate-400">{[l.phone, l.company].filter(Boolean).join(' · ')}</p>
                     </td>
+                    <td className="px-4 py-3 text-slate-600">
+                      {l.city || '—'}
+                      <p className={`text-xs ${l.region === 'international' ? 'text-violet-600' : 'text-slate-400'}`}>{regionLabel(l)}</p>
+                    </td>
+                    <td className="px-4 py-3 text-slate-600">
+                      {l.campaign || '—'}
+                      {l.platform && <p className="text-xs text-slate-400">{l.platform}</p>}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3 text-slate-500">{formatWhen(l.leadDate)}</td>
                     <td className="px-4 py-3"><StatusBadge value={l.status} /></td>
                     <td className="px-4 py-3"><PriorityBadge value={l.priority} /></td>
                     <td className="px-4 py-3">

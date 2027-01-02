@@ -5,6 +5,8 @@ import { useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { FileSpreadsheet, UploadCloud } from 'lucide-react'
 import { LEAD_FIELDS, buildLeads, findHeaderRow, guessMapping, cellText } from '@/lib/crm/sheet'
+import { jsonToSheet } from '@/lib/crm/json'
+import { presentLead } from '@/lib/crm/attribution'
 import { MAX_IMPORT_ROWS } from '@/lib/crm/constants'
 import { ADMIN_CRM } from '@/lib/constants/admin'
 import { useConfirm } from '../ConfirmProvider'
@@ -14,6 +16,10 @@ import {
 } from './shared'
 
 async function readWorkbook(file) {
+  if (/\.(json|jsonl|ndjson)$/i.test(file.name)) {
+    const { headers, rows } = jsonToSheet(await file.text())
+    return headers.length ? [{ name: 'JSON', headerIndex: 0, rows: [headers, ...rows] }] : []
+  }
   const XLSX = await import('xlsx')
   // CSVs are read as text so UTF-8 names survive and phone numbers stay as typed.
   const book = /\.(csv|tsv|txt)$/i.test(file.name)
@@ -26,7 +32,7 @@ async function readWorkbook(file) {
 }
 
 function parseSheet(sheet) {
-  const headerIndex = findHeaderRow(sheet.rows)
+  const headerIndex = sheet.headerIndex ?? findHeaderRow(sheet.rows)
   const headers = sheet.rows[headerIndex].map(cellText)
   return { headers, rows: sheet.rows.slice(headerIndex + 1), mapping: guessMapping(headers) }
 }
@@ -38,6 +44,7 @@ export default function ImportView() {
   const [name, setName] = useState('')
   const [userIds, setUserIds] = useState([])
   const [skipDuplicates, setSkipDuplicates] = useState(true)
+  const [updateExisting, setUpdateExisting] = useState(true)
   const [busy, setBusy] = useState(false)
   const [assigning, setAssigning] = useState(null)
   const { data: people } = useApi('/api/admin/crm/users')
@@ -78,13 +85,14 @@ export default function ImportView() {
     try {
       const result = await api('/api/admin/crm/import', {
         method: 'POST',
-        body: { name, fileName: workbook.fileName, rows: leads, userIds, skipDuplicates },
+        body: { name, fileName: workbook.fileName, rows: leads, userIds, skipDuplicates, updateExisting },
       })
       const skipped = [result.duplicates && `${result.duplicates} duplicates`, result.invalid && `${result.invalid} without name/phone/email`]
         .filter(Boolean)
         .join(', ')
-      const summary = `${result.imported} leads imported${skipped ? ` · skipped ${skipped}` : ''}.`
-      if (result.imported) {
+      const updated = result.updated ? ` · added new details to ${result.updated} existing leads` : ''
+      const summary = `${result.imported} leads imported${skipped ? ` · skipped ${skipped}` : ''}${updated}.`
+      if (result.imported || result.updated) {
         toast.success(summary)
         setWorkbook(null)
         setUserIds([])
@@ -118,9 +126,9 @@ export default function ImportView() {
 
   return (
     <div>
-      <PageHeader title="Import leads" subtitle="Upload an Excel or CSV sheet, check the columns, then assign it." />
+      <PageHeader title="Import leads" subtitle="Upload a JSON, Excel or CSV file, check the fields, then assign it." />
 
-      <input ref={fileRef} type="file" accept=".xlsx,.xls,.csv,.tsv,.ods" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
+      <input ref={fileRef} type="file" accept=".json,.jsonl,.ndjson,.xlsx,.xls,.csv,.tsv,.ods" className="hidden" onChange={(e) => pick(e.target.files?.[0])} />
 
       {!workbook ? (
         <button
@@ -131,8 +139,8 @@ export default function ImportView() {
           className="mt-8 flex w-full flex-col items-center gap-2 rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 py-14 text-slate-500 transition hover:border-blue-400 hover:bg-blue-50/40"
         >
           <UploadCloud size={32} className="text-blue-600" />
-          <span className="text-sm font-medium text-slate-800">Drop a lead sheet here, or click to choose</span>
-          <span className="text-xs">.xlsx, .xls, .csv · up to {MAX_IMPORT_ROWS.toLocaleString('en-IN')} rows</span>
+          <span className="text-sm font-medium text-slate-800">Drop a lead file here, or click to choose</span>
+          <span className="text-xs">.json, .xlsx, .xls, .csv · up to {MAX_IMPORT_ROWS.toLocaleString('en-IN')} rows</span>
         </button>
       ) : (
         <div className={`${card} mt-8 space-y-6 p-6`}>
@@ -154,8 +162,8 @@ export default function ImportView() {
           </div>
 
           <div>
-            <h2 className="text-sm font-semibold text-slate-800">1. Match your columns</h2>
-            <p className="text-xs text-slate-500">Unmatched columns are kept on each lead as extra details.</p>
+            <h2 className="text-sm font-semibold text-slate-800">1. Match your fields</h2>
+            <p className="text-xs text-slate-500">Every other field in the file is kept on the lead and shown with its details.</p>
             <div className="mt-3 grid gap-3 sm:grid-cols-3">
               {LEAD_FIELDS.map((f) => (
                 <Field key={f.key} label={f.label}>
@@ -168,19 +176,28 @@ export default function ImportView() {
             </div>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-slate-200">
-            <table className="w-full min-w-[640px] text-sm">
-              <thead className="bg-slate-50 text-left text-xs uppercase tracking-wider text-slate-400">
-                <tr>{LEAD_FIELDS.map((f) => <th key={f.key} className="px-3 py-2 font-medium">{f.label}</th>)}</tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {leads.slice(0, 6).map((lead, i) => (
-                  <tr key={i}>
-                    {LEAD_FIELDS.map((f) => <td key={f.key} className="max-w-[200px] truncate px-3 py-2 text-slate-600">{lead[f.key] || '—'}</td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold text-slate-800">Preview · first {Math.min(leads.length, 6)} of {leads.length}</h2>
+            {leads.slice(0, 6).map((lead, i) => {
+              const shown = presentLead(lead)
+              const values = [
+                ...LEAD_FIELDS.map((f) => {
+                  const value = f.key === 'platform' ? shown.platform : f.key === 'leadDate' ? lead.leadDate && formatWhen(lead.leadDate) : lead[f.key]
+                  return { label: f.label, value }
+                }),
+                ...shown.details,
+              ].filter((d) => d.value)
+              return (
+                <dl key={i} className="grid gap-x-6 gap-y-3 rounded-lg border border-slate-200 p-4 text-sm sm:grid-cols-2 lg:grid-cols-3">
+                  {values.map((d, j) => (
+                    <div key={j} className="min-w-0">
+                      <dt className="text-xs text-slate-400">{d.label}</dt>
+                      <dd className="break-words text-slate-700">{d.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )
+            })}
           </div>
 
           <div className="grid gap-6 md:grid-cols-2">
@@ -189,8 +206,14 @@ export default function ImportView() {
               <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} aria-label="Data set name" />
               <label className="flex items-center gap-2 text-sm text-slate-600">
                 <input type="checkbox" className="h-4 w-4 accent-blue-600" checked={skipDuplicates} onChange={(e) => setSkipDuplicates(e.target.checked)} />
-                Skip leads that already exist (same phone or email)
+                Don’t create a lead that already exists (same phone or email)
               </label>
+              {skipDuplicates && (
+                <label className="flex items-center gap-2 pl-6 text-sm text-slate-600">
+                  <input type="checkbox" className="h-4 w-4 accent-blue-600" checked={updateExisting} onChange={(e) => setUpdateExisting(e.target.checked)} />
+                  Add this sheet’s new details to those leads (nothing is overwritten)
+                </label>
+              )}
             </div>
             <div className="space-y-3">
               <h2 className="text-sm font-semibold text-slate-800">3. Assign to (optional)</h2>
@@ -223,7 +246,7 @@ export default function ImportView() {
               <div>
                 <p className="text-sm font-medium text-slate-800">{set.name}</p>
                 <p className="text-xs text-slate-500">
-                  {set.total} leads · {set.unassigned} unassigned · {set.untouched} untouched · {set.won} won · {formatWhen(set.createdAt)}
+                  {set.total} leads · {set.unassigned} unassigned · {set.untouched} untouched · {set.won} converted · {formatWhen(set.createdAt)}
                 </p>
                 {set.assignees.length > 0 && (
                   <p className="mt-1 text-xs text-slate-400">{set.assignees.map((a) => `${a.name}: ${a.count}`).join('  ·  ')}</p>

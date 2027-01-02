@@ -19,7 +19,7 @@ export default function Overview() {
     { label: 'Total leads', value: total, icon: Users, href: `${ADMIN_CRM}/leads` },
     { label: 'Unassigned', value: data?.unassigned || 0, icon: UserX, href: `${ADMIN_CRM}/leads?assigned=none` },
     { label: 'Overdue follow-ups', value: data?.overdue || 0, icon: AlarmClock, href: `${ADMIN_CRM}/leads?followUp=overdue`, alert: data?.overdue > 0 },
-    { label: `Won · ${money(won?.value || 0)}`, value: won?.count || 0, icon: Trophy, href: `${ADMIN_CRM}/leads?status=won` },
+    { label: `Converted · ${money(won?.value || 0)}`, value: won?.count || 0, icon: Trophy, href: `${ADMIN_CRM}/leads?status=won` },
   ]
 
   return (
@@ -67,7 +67,7 @@ export default function Overview() {
             <table className="w-full min-w-[720px] text-sm">
               <thead className="border-b border-slate-100 text-left text-xs uppercase tracking-wider text-slate-400">
                 <tr>
-                  {['Person', 'Leads', 'Untouched', 'Open', 'Overdue', 'Won', 'Win rate', 'Today', 'Last contact'].map((h) => (
+                  {['Person', 'Leads', 'Untouched', 'Open', 'Overdue', 'Converted', 'Conversion rate', 'Today', 'Last contact'].map((h) => (
                     <th key={h} className="px-4 py-3 font-medium">{h}</th>
                   ))}
                 </tr>

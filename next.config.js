@@ -41,6 +41,12 @@ const nextConfig = {
     maxInactiveAge: 10000,
     pagesBufferLength: 2,
   },
+  async rewrites() {
+    return ["/login", "/dashboard/:path*"].map(source => ({source, destination: "/leads/index.html"}))
+  },
+  async redirects() {
+    return [{ source: "/leads", destination: "/leads/index.html", permanent: false }]
+  },
   async headers() {
     return [
       {
@@ -52,6 +58,22 @@ const nextConfig = {
           { key: "Access-Control-Allow-Methods", value: "GET, POST, PUT, DELETE, OPTIONS" },
           { key: "Access-Control-Allow-Headers", value: "*" },
         ],
+      },
+      {
+        source: "/leads/sw.js",
+        headers: [{ key: "Service-Worker-Allowed", value: "/" }],
+      },
+      ...["/login", "/dashboard/:path*", "/leads/:path*"].map(source => ({
+        source,
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "default-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      })),
+      {
+        source: "/api/mobile/:path*",
+        headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
       // Admin must never be framed (clickjacking) or cached. Later entries
       // override the same header keys from the catch-all above.

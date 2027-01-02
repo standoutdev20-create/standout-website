@@ -2,6 +2,8 @@ import * as XLSX from 'xlsx'
 import { crm } from '@/lib/crm/db'
 import { handle, query } from '@/lib/crm/http'
 import { leadFilter } from '@/lib/crm/leads'
+import { presentLead } from '@/lib/crm/attribution'
+import { regionLabel } from '@/lib/crm/region'
 import { decorate } from '@/lib/crm/admin'
 import { PRIORITIES, STATUSES, labelOf } from '@/lib/crm/constants'
 
@@ -10,13 +12,21 @@ const when = (date) => (date ? date.toLocaleString('en-IN', { timeZone: 'Asia/Ko
 export const GET = handle(async (request) => {
   const collections = await crm()
   const leads = await collections.leads.find(leadFilter(query(request))).sort({ createdAt: -1 }).limit(50000).toArray()
-  const rows = (await decorate(collections, leads)).map((l) => ({
+  const rows = (await decorate(collections, leads.map(presentLead))).map((l) => ({
     Name: l.name,
     Phone: l.phone,
     Email: l.email,
     Company: l.company,
     City: l.city,
+    Region: regionLabel({ region: l.region }),
+    Country: l.country,
     Source: l.source,
+    Campaign: l.campaign || '',
+    'Ad set': l.adSet || '',
+    Ad: l.adName || '',
+    Form: l.form || '',
+    Platform: l.platform,
+    'Lead date': when(l.leadDate),
     Status: labelOf(STATUSES, l.status),
     Priority: labelOf(PRIORITIES, l.priority),
     'Deal value': l.value ?? '',

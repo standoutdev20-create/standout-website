@@ -90,7 +90,7 @@ function CustomerTeam({ team, members, owner }) {
         <table className="w-full min-w-[640px] text-sm">
           <thead className="text-left text-xs uppercase tracking-wider text-slate-400">
             <tr>
-              {['Employee', 'Leads', 'Open', 'Overdue', 'Won', 'Win rate', 'Won value', 'Activity (7 days)', 'Last sign-in'].map((h) => (
+              {['Employee', 'Leads', 'Open', 'Overdue', 'Converted', 'Conversion rate', 'Converted value', 'Activity (7 days)', 'Last sign-in'].map((h) => (
                 <th key={h} className="py-2 pr-4 font-medium">{h}</th>
               ))}
             </tr>

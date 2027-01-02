@@ -1,15 +1,17 @@
 import { json, query, readBody } from '@/lib/crm/http'
+import { presentLead } from '@/lib/crm/attribution'
 import { CrmError, activity, hasContact, leadFilter, listLeads, newLead } from '@/lib/crm/leads'
 import { leadScope, withMemberNames, withMobileUser } from '@/lib/crm/mobileAuth'
 
 export const GET = withMobileUser(async (request, { user, collections }) => {
   const params = query(request)
   const filter = leadFilter(params)
+  if (params.active === '1' && !params.status) filter.status = { $nin: ['won', 'lost'] }
   // A customer can narrow to one team member, or to the leads nobody has yet.
   if (user.role === 'customer' && params.member) filter.memberId = params.member === 'none' ? null : String(params.member)
   // The scope is applied last so no query param can widen it.
   const result = await listLeads(collections, { ...filter, ...leadScope(user) }, params)
-  return json({ ...result, items: await withMemberNames(collections, user, result.items) })
+  return json({ ...result, items: await withMemberNames(collections, user, result.items.map(presentLead)) })
 })
 
 export const POST = withMobileUser(async (request, { user, collections }) => {
@@ -22,5 +24,5 @@ export const POST = withMobileUser(async (request, { user, collections }) => {
   }
   await collections.leads.insertOne({ ...lead })
   await collections.activities.insertOne(activity(lead.id, user, 'created', { text: `Lead added by ${user.name}` }))
-  return json({ lead }, 201)
+  return json({ lead: presentLead(lead) }, 201)
 })

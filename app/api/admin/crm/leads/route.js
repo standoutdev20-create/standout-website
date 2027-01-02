@@ -1,5 +1,6 @@
 import { crm } from '@/lib/crm/db'
 import { handle, json, query, readBody } from '@/lib/crm/http'
+import { presentLead } from '@/lib/crm/attribution'
 import { CrmError, activity, assignLeads, hasContact, leadFilter, listLeads, newLead } from '@/lib/crm/leads'
 import { ADMIN_ACTOR, decorate } from '@/lib/crm/admin'
 import { assignableUsers } from '@/lib/crm/users'
@@ -8,7 +9,7 @@ export const GET = handle(async (request) => {
   const collections = await crm()
   const params = query(request)
   const result = await listLeads(collections, leadFilter(params), params)
-  return json({ ...result, items: await decorate(collections, result.items) })
+  return json({ ...result, items: await decorate(collections, result.items.map(presentLead)) })
 })
 
 export const POST = handle(async (request) => {
